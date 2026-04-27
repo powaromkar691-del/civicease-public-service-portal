@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivicEase – Public Service Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0f1e;
+  --bg2: #0d1426;
+  --bg3: #111827;
+  --surface: rgba(255,255,255,0.04);
+  --surface2: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f0f4ff;
+  --text2: #8b9cc8;
+  --text3: #5a6a94;
+  --accent: #4f8ef7;
+  --accent2: #7c4dff;
+  --accent3: #00e5cc;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --gold: #f0c040;
+  --r: 12px;
+  --r2: 8px;
+  --r3: 20px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --glow: 0 0 24px rgba(79,142,247,0.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;}
+h1,h2,h3,h4,h5{font-family:'Syne',sans-serif;font-weight:700;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:rgba(79,142,247,0.3);border-radius:3px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,15,30,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;transition:all .3s;}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo{width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:#fff;}
+.nav-title{font-family:'Syne',sans-serif;font-weight:700;font-size:18px;color:var(--text);}
+.nav-title span{color:var(--accent);}
+.nav-links{display:flex;align-items:center;gap:6px;}
+.nav-link{padding:7px 14px;border-radius:var(--r2);color:var(--text2);font-size:14px;cursor:pointer;transition:all .2s;border:none;background:none;font-family:'DM Sans',sans-serif;}
+.nav-link:hover,.nav-link.active{color:var(--text);background:var(--surface2);}
+.nav-actions{display:flex;align-items:center;gap:8px;}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:var(--r2);font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;border:none;font-family:'DM Sans',sans-serif;text-decoration:none;}
+.btn-ghost{background:var(--surface);color:var(--text2);border:1px solid var(--border);}
+.btn-ghost:hover{background:var(--surface2);color:var(--text);}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 14px rgba(79,142,247,0.3);}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(79,142,247,0.4);}
+.btn-sm{padding:6px 12px;font-size:13px;}
+.btn-success{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;}
+.btn-danger{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;}
+.btn-outline{background:transparent;border:1px solid var(--border2);color:var(--text2);}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:64px;bottom:0;width:240px;background:var(--bg2);border-right:1px solid var(--border);z-index:900;padding:1.5rem 1rem;overflow-y:auto;transition:transform .3s;transform:translateX(-100%);}
+.sidebar.open{transform:translateX(0);}
+.sidebar-section{margin-bottom:1.5rem;}
+.sidebar-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);padding:0 8px;margin-bottom:.5rem;}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--r2);color:var(--text2);font-size:14px;cursor:pointer;transition:all .2s;margin-bottom:2px;}
+.sidebar-item:hover{background:var(--surface);color:var(--text);}
+.sidebar-item.active{background:rgba(79,142,247,0.12);color:var(--accent);border:1px solid rgba(79,142,247,0.2);}
+.sidebar-icon{width:18px;height:18px;flex-shrink:0;}
+.sidebar-badge{margin-left:auto;background:var(--danger);color:#fff;font-size:11px;padding:1px 7px;border-radius:20px;font-weight:600;}
+
+/* MAIN CONTENT */
+.main{transition:margin .3s;}
+.main.shifted{margin-left:240px;}
+
+/* PAGE SECTIONS */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* HERO */
+#page-home{padding-top:64px;}
+.hero{min-height:calc(100vh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.15;animation:float 8s ease-in-out infinite;}
+.orb1{width:600px;height:600px;background:var(--accent);top:-200px;left:-200px;animation-delay:0s;}
+.orb2{width:500px;height:500px;background:var(--accent2);bottom:-150px;right:-150px;animation-delay:-3s;}
+.orb3{width:300px;height:300px;background:var(--accent3);top:50%;left:60%;animation-delay:-6s;}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(20px,-20px) scale(1.05);}}
+.hero-content{position:relative;z-index:1;max-width:800px;animation:fadeUp .8s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.25);color:var(--accent);font-size:13px;padding:6px 16px;border-radius:30px;margin-bottom:1.5rem;}
+.badge-dot{width:6px;height:6px;background:var(--accent3);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.5);}}
+.hero h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:800;line-height:1.15;margin-bottom:1.2rem;background:linear-gradient(135deg,#fff 30%,var(--accent) 70%,var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:1.15rem;color:var(--text2);max-width:560px;margin:0 auto 2.5rem;}
+.search-bar{display:flex;align-items:center;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r3);padding:6px 6px 6px 18px;max-width:600px;width:100%;margin:0 auto 2.5rem;gap:10px;transition:border-color .2s;box-shadow:var(--shadow);}
+.search-bar:focus-within{border-color:var(--accent);box-shadow:var(--glow);}
+.search-bar input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:15px;font-family:'DM Sans',sans-serif;}
+.search-bar input::placeholder{color:var(--text3);}
+.search-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:16px;padding:10px 20px;color:#fff;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:transform .15s;}
+.search-btn:hover{transform:scale(1.02);}
+.trust-row{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-bottom:2.5rem;}
+.trust-item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text3);}
+.trust-icon{width:16px;height:16px;color:var(--accent3);}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* STATS BAR */
+.stats-bar{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.5rem 2rem;}
+.stats-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.stat-item{text-align:center;}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat-label{font-size:13px;color:var(--text3);margin-top:2px;}
+
+/* SECTION */
+.section{padding:4rem 2rem;max-width:1100px;margin:0 auto;}
+.section-header{text-align:center;margin-bottom:3rem;}
+.section-tag{display:inline-block;background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.2);color:var(--accent);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:4px 14px;border-radius:20px;margin-bottom:1rem;}
+.section-header h2{font-size:clamp(1.8rem,3vw,2.5rem);margin-bottom:.75rem;}
+.section-header p{color:var(--text2);max-width:500px;margin:0 auto;}
+
+/* SERVICE CARDS */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;}
+.service-cat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+.service-cat::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(79,142,247,0.05));opacity:0;transition:opacity .25s;}
+.service-cat:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:var(--shadow);}
+.service-cat:hover::before{opacity:1;}
+.cat-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:1rem;}
+.cat-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;margin-bottom:.3rem;}
+.cat-count{font-size:12px;color:var(--text3);}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;transition:all .25s;}
+.card:hover{border-color:var(--border2);box-shadow:var(--glow);}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;}
+.card-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;}
+.badge-success{background:rgba(34,197,94,.12);color:var(--success);border:1px solid rgba(34,197,94,.2);}
+.badge-warning{background:rgba(245,158,11,.12);color:var(--warning);border:1px solid rgba(245,158,11,.2);}
+.badge-danger{background:rgba(239,68,68,.12);color:var(--danger);border:1px solid rgba(239,68,68,.2);}
+.badge-info{background:rgba(79,142,247,.12);color:var(--accent);border:1px solid rgba(79,142,247,.2);}
+.badge-purple{background:rgba(124,77,255,.12);color:var(--accent2);border:1px solid rgba(124,77,255,.2);}
+.card-meta{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem;}
+.meta-item{font-size:12px;}
+.meta-label{color:var(--text3);margin-bottom:1px;}
+.meta-value{color:var(--text2);font-weight:500;}
+.card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:1rem;border-top:1px solid var(--border);}
+
+/* DASHBOARD LAYOUT */
+.dash-layout{display:grid;grid-template-columns:1fr 320px;gap:1.5rem;padding:2rem;max-width:1200px;margin:0 auto;padding-top:calc(64px + 2rem);}
+.dash-main{display:flex;flex-direction:column;gap:1.5rem;}
+.dash-side{display:flex;flex-direction:column;gap:1.5rem;}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;}
+.panel-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;}
+
+/* METRIC CARDS */
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;position:relative;overflow:hidden;}
+.metric::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--metric-color,var(--accent));}
+.metric-label{font-size:12px;color:var(--text3);margin-bottom:.4rem;}
+.metric-val{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:var(--text);margin-bottom:.3rem;}
+.metric-change{font-size:12px;display:flex;align-items:center;gap:4px;}
+.up{color:var(--success);}
+.down{color:var(--danger);}
+
+/* TIMELINE */
+.timeline{list-style:none;padding:0;}
+.timeline li{display:flex;gap:1rem;padding-bottom:1.25rem;position:relative;}
+.timeline li:last-child{padding-bottom:0;}
+.tl-dot{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;z-index:1;margin-top:2px;}
+.tl-dot.done{background:rgba(34,197,94,.15);border:1.5px solid var(--success);color:var(--success);}
+.tl-dot.active{background:rgba(79,142,247,.15);border:1.5px solid var(--accent);color:var(--accent);animation:ringPulse 2s ease infinite;}
+@keyframes ringPulse{0%,100%{box-shadow:0 0 0 0 rgba(79,142,247,.3);}50%{box-shadow:0 0 0 6px rgba(79,142,247,0);}}
+.tl-dot.pending{background:var(--surface2);border:1.5px solid var(--border2);color:var(--text3);}
+.tl-line{position:absolute;left:13px;top:30px;bottom:0;width:1.5px;background:var(--border);}
+.tl-line.done-line{background:var(--success);opacity:.3;}
+.tl-content{flex:1;}
+.tl-title{font-size:14px;font-weight:600;margin-bottom:2px;}
+.tl-sub{font-size:12px;color:var(--text3);}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;}
+th{font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);}
+td{padding:12px 14px;font-size:14px;border-bottom:1px solid var(--border);color:var(--text2);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--surface);}
+.td-primary{color:var(--text);font-weight:500;}
+
+/* FORM */
+.form-group{margin-bottom:1.25rem;}
+.form-label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bottom:.5rem;}
+.form-input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:10px 14px;color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s;}
+.form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,142,247,.1);}
+select.form-input option{background:var(--bg3);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+textarea.form-input{resize:vertical;min-height:100px;}
+
+/* PROGRESS BAR */
+.progress-wrap{background:var(--surface2);border-radius:6px;height:6px;overflow:hidden;margin-top:.4rem;}
+.progress-fill{height:100%;border-radius:6px;transition:width 1s ease;}
+.fill-accent{background:linear-gradient(90deg,var(--accent),var(--accent3));}
+.fill-success{background:var(--success);}
+.fill-warning{background:var(--warning);}
+.fill-danger{background:var(--danger);}
+
+/* TABS */
+.tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:4px;margin-bottom:1.5rem;width:fit-content;}
+.tab{padding:7px 16px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;color:var(--text3);border:none;background:none;font-family:'DM Sans',sans-serif;}
+.tab.active{background:var(--bg);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.3);}
+
+/* NOTIFICATIONS */
+.notif-list{display:flex;flex-direction:column;gap:.75rem;}
+.notif-item{display:flex;gap:12px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);transition:all .2s;cursor:pointer;}
+.notif-item:hover{border-color:var(--border2);}
+.notif-item.unread{border-left:3px solid var(--accent);}
+.notif-ico{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;}
+.notif-body{flex:1;}
+.notif-title{font-size:13px;font-weight:600;margin-bottom:2px;}
+.notif-text{font-size:12px;color:var(--text3);}
+.notif-time{font-size:11px;color:var(--text3);white-space:nowrap;}
+
+/* CHART BARS (CSS only) */
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding:0 4px;}
+.bar-group{display:flex;flex-direction:column;align-items:center;flex:1;gap:6px;}
+.bar{width:100%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--accent),rgba(79,142,247,.3));transition:height .8s ease;min-height:4px;}
+.bar-label{font-size:11px;color:var(--text3);}
+.bar2{background:linear-gradient(180deg,var(--accent3),rgba(0,229,204,.2));}
+
+/* DOCUMENT VAULT */
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;}
+.doc-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;text-align:center;cursor:pointer;transition:all .2s;}
+.doc-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.doc-icon{font-size:32px;margin-bottom:.75rem;}
+.doc-name{font-size:13px;font-weight:600;margin-bottom:.25rem;}
+.doc-size{font-size:11px;color:var(--text3);}
+.doc-status{display:inline-block;margin-top:.5rem;}
+
+/* UPLOAD ZONE */
+.upload-zone{border:2px dashed var(--border2);border-radius:var(--r);padding:2.5rem;text-align:center;cursor:pointer;transition:all .2s;}
+.upload-zone:hover{border-color:var(--accent);background:rgba(79,142,247,.03);}
+.upload-icon{font-size:36px;margin-bottom:.75rem;opacity:.5;}
+.upload-text{font-size:14px;color:var(--text2);}
+.upload-sub{font-size:12px;color:var(--text3);margin-top:.3rem;}
+
+/* RATING STARS */
+.stars{display:flex;gap:3px;}
+.star{width:16px;height:16px;color:var(--gold);}
+.star-empty{color:var(--text3);}
+
+/* OFFICER QUEUE */
+.queue-item{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--border);border-radius:var(--r2);margin-bottom:.75rem;background:var(--surface);transition:all .2s;}
+.queue-item:hover{border-color:var(--border2);}
+.queue-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;flex-shrink:0;}
+.queue-info{flex:1;}
+.queue-name{font-size:14px;font-weight:600;margin-bottom:2px;}
+.queue-meta{font-size:12px;color:var(--text3);}
+.queue-actions{display:flex;gap:6px;}
+
+/* COMPLAINT */
+.priority-tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;}
+.pri-high{background:rgba(239,68,68,.12);color:var(--danger);}
+.pri-medium{background:rgba(245,158,11,.12);color:var(--warning);}
+.pri-low{background:rgba(34,197,94,.12);color:var(--success);}
+
+/* AI WIDGET */
+.ai-widget{position:fixed;bottom:2rem;right:2rem;z-index:999;}
+.ai-btn{width:52px;height:52px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 8px 24px rgba(79,142,247,.4);transition:transform .2s;}
+.ai-btn:hover{transform:scale(1.1);}
+.ai-panel{position:absolute;bottom:64px;right:0;width:300px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);box-shadow:var(--shadow);display:none;flex-direction:column;overflow:hidden;}
+.ai-panel.open{display:flex;}
+.ai-header{padding:12px 16px;background:linear-gradient(135deg,rgba(79,142,247,.15),rgba(124,77,255,.15));border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.ai-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:14px;}
+.ai-name{font-size:14px;font-weight:600;}
+.ai-status{font-size:11px;color:var(--accent3);display:flex;align-items:center;gap:4px;}
+.ai-messages{padding:12px;height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
+.ai-msg{max-width:85%;padding:8px 12px;border-radius:10px;font-size:13px;line-height:1.5;}
+.ai-msg.bot{background:var(--surface2);color:var(--text);align-self:flex-start;border-radius:2px 10px 10px 10px;}
+.ai-msg.user{background:rgba(79,142,247,.15);color:var(--accent);align-self:flex-end;border-radius:10px 10px 2px 10px;text-align:right;}
+.ai-input-row{display:flex;gap:6px;padding:10px;border-top:1px solid var(--border);}
+.ai-input{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:8px 12px;color:var(--text);font-size:13px;outline:none;font-family:'DM Sans',sans-serif;}
+.ai-send{background:var(--accent);border:none;border-radius:var(--r2);width:32px;height:32px;cursor:pointer;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;}
+
+/* PAYMENT */
+.payment-card{background:linear-gradient(135deg,var(--bg2),rgba(79,142,247,.08));border:1px solid rgba(79,142,247,.2);border-radius:var(--r);padding:1.5rem;margin-bottom:1.25rem;}
+.fee-row{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:14px;}
+.fee-row:last-child{border-bottom:none;font-weight:600;font-size:15px;color:var(--text);}
+
+/* ANNOUNCE TICKER */
+.ticker{background:linear-gradient(90deg,rgba(79,142,247,.08),rgba(124,77,255,.08));border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.75rem 2rem;display:flex;align-items:center;gap:1rem;overflow:hidden;}
+.ticker-label{flex-shrink:0;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:.05em;}
+.ticker-text{font-size:13px;color:var(--text2);white-space:nowrap;animation:ticker 20s linear infinite;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}
+}
+
+/* MOBILE MENU TOGGLE */
+.menu-toggle{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:8px;cursor:pointer;color:var(--text2);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .metrics-grid{grid-template-columns:repeat(2,1fr);}
+  .dash-layout{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .menu-toggle{display:flex;}
+}
+@media(max-width:600px){
+  .stats-inner{grid-template-columns:repeat(2,1fr);}
+  .metrics-grid{grid-template-columns:1fr 1fr;}
+  .cards-grid{grid-template-columns:1fr;}
+}
+
+/* LOADING SKELETON */
+.skeleton{background:linear-gradient(90deg,var(--surface) 25%,var(--surface2) 50%,var(--surface) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
+@keyframes shimmer{from{background-position:200% 0;}to{background-position:-200% 0;}}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);max-width:520px;width:100%;padding:2rem;transform:scale(.95);transition:transform .25s;box-shadow:var(--shadow);}
+.modal-overlay.open .modal{transform:scale(1);}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+.modal-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;}
+.modal-close{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);width:32px;height:32px;cursor:pointer;color:var(--text2);font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.modal-close:hover{background:var(--surface2);color:var(--text);}
+
+/* AVATAR INITIALS */
+.avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;}
+.av-blue{background:rgba(79,142,247,.2);color:var(--accent);}
+.av-purple{background:rgba(124,77,255,.2);color:var(--accent2);}
+.av-green{background:rgba(34,197,94,.2);color:var(--success);}
+.av-amber{background:rgba(245,158,11,.2);color:var(--warning);}
+
+/* STEP WIZARD */
+.wizard-steps{display:flex;align-items:center;gap:4px;margin-bottom:2rem;overflow-x:auto;padding-bottom:.5rem;}
+.w-step{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.w-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--surface2);border:1.5px solid var(--border2);color:var(--text3);}
+.w-circle.done{background:rgba(34,197,94,.15);border-color:var(--success);color:var(--success);}
+.w-circle.current{background:rgba(79,142,247,.15);border-color:var(--accent);color:var(--accent);}
+.w-label{font-size:12px;color:var(--text3);}
+.w-label.current{color:var(--accent);}
+.w-sep{flex:1;height:1.5px;background:var(--border);min-width:20px;}
+.w-sep.done{background:rgba(34,197,94,.3);}
+
+/* CHIP FILTERS */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.5rem;}
+.chip{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:500;background:var(--surface);border:1px solid var(--border);color:var(--text3);cursor:pointer;transition:all .2s;}
+.chip:hover,.chip.active{background:rgba(79,142,247,.1);border-color:rgba(79,142,247,.3);color:var(--accent);}
+
+/* SCROLLABLE TABLE */
+.table-wrap{overflow-x:auto;}
+
+/* ALERT */
+.alert{display:flex;gap:12px;padding:12px 16px;border-radius:var(--r2);margin-bottom:1rem;font-size:13px;}
+.alert-info{background:rgba(79,142,247,.08);border:1px solid rgba(79,142,247,.2);color:var(--accent);}
+.alert-success{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);color:var(--success);}
+.alert-warning{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);color:var(--warning);}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:3rem 1rem;color:var(--text3);}
+.empty-icon{font-size:3rem;opacity:.3;margin-bottom:1rem;}
+.empty-text{font-size:15px;margin-bottom:.5rem;}
+.empty-sub{font-size:13px;}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 2rem 2rem;margin-top:4rem;}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;}
+.footer-brand{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:.75rem;}
+.footer-brand span{color:var(--accent);}
+.footer-desc{font-size:13px;color:var(--text3);line-height:1.7;}
+.footer-heading{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:.75rem;}
+.footer-links{list-style:none;}
+.footer-links li{margin-bottom:.4rem;}
+.footer-links a{font-size:13px;color:var(--text3);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--accent);}
+.footer-bottom{max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text3);}
+@media(max-width:700px){
+  .footer-inner{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;gap:.5rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a class="nav-brand" onclick="showPage('home')">
+    <div class="nav-logo">CE</div>
+    <span class="nav-title">Civic<span>Ease</span></span>
+  </a>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')">Home</button>
+    <button class="nav-link" onclick="showPage('services')">Services</button>
+    <button class="nav-link" onclick="showPage('tracking')">Track</button>
+    <button class="nav-link" onclick="showPage('complaints')">Grievances</button>
+    <button class="nav-link" onclick="showPage('dashboard')">Dashboard</button>
+    <button class="nav-link" onclick="showPage('admin')">Admin</button>
+  </div>
+  <div class="nav-actions">
+    <button class="menu-toggle" onclick="toggleSidebar()" title="Menu">☰</button>
+    <button class="btn btn-ghost btn-sm" onclick="openModal('loginModal')">Login</button>
+    <button class="btn btn-primary btn-sm" onclick="openModal('registerModal')">Register</button>
+  </div>
+</nav>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-label">Citizen</div>
+    <div class="sidebar-item active" onclick="showPage('dashboard');closeSidebar()">
+      <span class="sidebar-icon">📊</span> My Dashboard
+    </div>
+    <div class="sidebar-item" onclick="showPage('services');closeSidebar()">
+      <span class="sidebar-icon">🗂️</span> Services
+    </div>
+    <div class="sidebar-item" onclick="showPage('tracking');closeSidebar()">
+      <span class="sidebar-icon">📍</span> Track Application
+      <span class="sidebar-badge">2</span>
+    </div>
+    <div class="sidebar-item" onclick="showPage('documents');closeSidebar()">
+      <span class="sidebar-icon">📁</span> Document Vault
+    </div>
+    <div class="sidebar-item" onclick="showPage('payments');closeSidebar()">
+      <span class="sidebar-icon">💳</span> Payments
+    </div>
+    <div class="sidebar-item" onclick="showPage('complaints');closeSidebar()">
+      <span class="sidebar-icon">📢</span> Grievances
+      <span class="sidebar-badge">1</span>
+    </div>
+    <div class="sidebar-item" onclick="showPage('notifications');closeSidebar()">
+      <span class="sidebar-icon">🔔</span> Notifications
+      <span class="sidebar-badge">5</span>
+    </div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Administration</div>
+    <div class="sidebar-item" onclick="showPage('admin');closeSidebar()">
+      <span class="sidebar-icon">⚙️</span> Admin Panel
+    </div>
+    <div class="sidebar-item" onclick="showPage('officer');closeSidebar()">
+      <span class="sidebar-icon">👮</span> Officer Panel
+    </div>
+    <div class="sidebar-item" onclick="showPage('analytics');closeSidebar()">
+      <span class="sidebar-icon">📈</span> Analytics
+    </div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Account</div>
+    <div class="sidebar-item" onclick="showPage('profile');closeSidebar()">
+      <span class="sidebar-icon">👤</span> Profile
+    </div>
+    <div class="sidebar-item" onclick="showPage('settings');closeSidebar()">
+      <span class="sidebar-icon">🔧</span> Settings
+    </div>
+  </div>
+</aside>
+
+<main class="main" id="main">
+
+<!-- ===================== HOME PAGE ===================== -->
+<div id="page-home" class="page active">
+
+  <!-- TICKER -->
+  <div class="ticker" style="margin-top:64px;">
+    <span class="ticker-label">📢 Live</span>
+    <span class="ticker-text">New: Ration Card update now available online &nbsp;|&nbsp; Scholarship portal open till 30 June &nbsp;|&nbsp; Water bill payment: 5% discount till 31 May &nbsp;|&nbsp; New: Ration Card update now available online &nbsp;|&nbsp; Scholarship portal open till 30 June &nbsp;|&nbsp; Water bill payment: 5% discount till 31 May</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="badge-dot"></span> Official Government Digital Platform</div>
+      <h1>Public Services,<br>Simplified for Every Citizen</h1>
+      <p class="hero-sub">Access 200+ government services online. Apply, track, pay, and download certificates — all from one secure portal.</p>
+      <div class="search-bar">
+        <span style="font-size:18px;opacity:.4">🔍</span>
+        <input type="text" placeholder="Search for a service — e.g. Income Certificate, Driving License...">
+        <button class="search-btn">Search</button>
+      </div>
+      <div class="trust-row">
+        <span class="trust-item">🔒 256-bit SSL Secure</span>
+        <span class="trust-item">✅ Government Verified</span>
+        <span class="trust-item">🕐 24×7 Access</span>
+        <span class="trust-item">📱 Mobile Friendly</span>
+        <span class="trust-item">🌐 Multilingual</span>
+      </div>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="showPage('services')">Browse All Services</button>
+        <button class="btn btn-ghost" onclick="showPage('tracking')">Track My Application</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="stat-num">24.8L+</div><div class="stat-label">Citizens Registered</div></div>
+      <div class="stat-item"><div class="stat-num">8.3L+</div><div class="stat-label">Applications Processed</div></div>
+      <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label">Services Available</div></div>
+      <div class="stat-item"><div class="stat-num">98.2%</div><div class="stat-label">Citizen Satisfaction</div></div>
+    </div>
+  </div>
+
+  <!-- SERVICE CATEGORIES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">🗂️ Service Directory</div>
+      <h2>Browse Services by Category</h2>
+      <p>Find the right government service quickly across all departments</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-cat" onclick="showPage('services')">
+        <div class="cat-icon" style="background:rgba(79,142,247,.12)">📄</div>
+        <div class="cat-name">Certificates</div>
+        <div class="cat-count">28 services</div>
+      </div>
+      <div class="service-cat" onclick="showPage('services')">
+        <div class="cat-icon" style="background:rgba(34,197,94,.12)">🪪</div>
+        <div class="cat-name">Licenses</div>
+        <div class="cat-count">15 services</div>
+      </div>
+      <div class="service-cat" onclick="showPage('services')">
+        <div class="cat-icon" style="background:rgba(245,158,11,.12)">💰</div>
+        <div class="cat-name">Tax Services</div>
+        <div class="cat-count">12 services</div>
+      </div>
+      <div class="service-cat" onclick="showPage('services')">
+        <div class="cat-icon" style="background:rgba(239,68,68,.12)">⚡</div>
+        <div class="cat-name">Utility Services</div>
+        <div class="cat-count">10 services</div>
+      </div>
+      <div class="service-cat" onclick="showPage('services')">
+        <div class="cat-icon" style="background:rgba(0,229,204,.12)">🏡</div>
+        <div class="cat-name">Land Records</div>
+        <div class="cat-count">18 services</div>
+      </div>
+      <div class="service-cat" onclick="showPage('services')">
+        <div class="cat-icon" style="background:rgba(124,77,255,.12)">🏥</div>
+        <div class="cat-name">Health Services</div>
+        <div class="cat-count">22 services</div>
+      </div>
+      <div class="service-cat" onclick="showPage('services')">
+        <div class="cat-icon" style="background:rgba(79,142,247,.12)">🎓</div>
+        <div class="cat-name">Education</div>
+        <div class="cat-count">16 services</div>
+      </div>
+      <div class="service-cat" onclick="showPage('services')">
+        <div class="cat-icon" style="background:rgba(34,197,94,.12)">🚗</div>
+        <div class="cat-name">Transport</div>
+        <div class="cat-count">14 services</div>
+      </div>
+      <div class="service-cat" onclick="showPage('services')">
+        <div class="cat-icon" style="background:rgba(245,158,11,.12)">🤝</div>
+        <div class="cat-name">Social Welfare</div>
+        <div class="cat-count">30 services</div>
+      </div>
+      <div class="service-cat" onclick="showPage('complaints')">
+        <div class="cat-icon" style="background:rgba(239,68,68,.12)">📢</div>
+        <div class="cat-name">Grievances</div>
+        <div class="cat-count">Portal</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK APPLY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">⚡ Popular Services</div>
+      <h2>Most Used Services</h2>
+      <p>Frequently accessed government services — apply in minutes</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Income Certificate</div>
+            <div style="font-size:12px;color:var(--text3);margin-top:2px;">Revenue Department</div>
+          </div>
+          <span class="badge badge-success">Active</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item"><div class="meta-label">Processing</div><div class="meta-value">7–10 days</div></div>
+          <div class="meta-item"><div class="meta-label">Fee</div><div class="meta-value">₹ 50</div></div>
+          <div class="meta-item"><div class="meta-label">Documents</div><div class="meta-value">Aadhaar, Ration Card</div></div>
+          <div class="meta-item"><div class="meta-label">Mode</div><div class="meta-value">Online</div></div>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-ghost btn-sm" onclick="openModal('applyModal')">View Details</button>
+          <button class="btn btn-primary btn-sm" onclick="openModal('applyModal')">Quick Apply →</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Caste Certificate</div>
+            <div style="font-size:12px;color:var(--text3);margin-top:2px;">Social Welfare Dept</div>
+          </div>
+          <span class="badge badge-success">Active</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item"><div class="meta-label">Processing</div><div class="meta-value">10–15 days</div></div>
+          <div class="meta-item"><div class="meta-label">Fee</div><div class="meta-value">₹ 30</div></div>
+          <div class="meta-item"><div class="meta-label">Documents</div><div class="meta-value">Aadhaar, Birth Cert</div></div>
+          <div class="meta-item"><div class="meta-label">Mode</div><div class="meta-value">Online</div></div>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-ghost btn-sm" onclick="openModal('applyModal')">View Details</button>
+          <button class="btn btn-primary btn-sm" onclick="openModal('applyModal')">Quick Apply →</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Driving License Renewal</div>
+            <div style="font-size:12px;color:var(--text3);margin-top:2px;">Transport Department</div>
+          </div>
+          <span class="badge badge-warning">Moderate</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item"><div class="meta-label">Processing</div><div class="meta-value">21 days</div></div>
+          <div class="meta-item"><div class="meta-label">Fee</div><div class="meta-value">₹ 400</div></div>
+          <div class="meta-item"><div class="meta-label">Documents</div><div class="meta-value">Old DL, Aadhaar, Photo</div></div>
+          <div class="meta-item"><div class="meta-label">Mode</div><div class="meta-value">Online + Visit</div></div>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-ghost btn-sm" onclick="openModal('applyModal')">View Details</button>
+          <button class="btn btn-primary btn-sm" onclick="openModal('applyModal')">Quick Apply →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Civic<span>Ease</span></div>
+        <p class="footer-desc">India's premier digital public service portal — bringing government services to every citizen's fingertips. Secure, fast, and accessible 24×7.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Certificates</a></li>
+          <li><a href="#">Licenses</a></li>
+          <li><a href="#">Tax Portal</a></li>
+          <li><a href="#">Land Records</a></li>
+          <li><a href="#">Social Schemes</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Support</div>
+        <ul class="footer-links">
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Grievance</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Feedback</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Legal</div>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Data Policy</a></li>
+          <li><a href="#">Accessibility</a></li>
+          <li><a href="#">RTI</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 CivicEase – Government of Maharashtra. All rights reserved.</span>
+      <span>Version 3.2.1 | ISO 27001 Certified | NIC Hosted</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ===================== SERVICES PAGE ===================== -->
+<div id="page-services" class="page" style="padding-top:64px;">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">🗂️ All Services</div>
+      <h2>Service Directory</h2>
+      <p>200+ government services across 12 departments</p>
+    </div>
+
+    <div class="chips">
+      <span class="chip active">All</span>
+      <span class="chip">Certificates</span>
+      <span class="chip">Licenses</span>
+      <span class="chip">Tax</span>
+      <span class="chip">Utility</span>
+      <span class="chip">Land Records</span>
+      <span class="chip">Health</span>
+      <span class="chip">Education</span>
+      <span class="chip">Transport</span>
+      <span class="chip">Social Welfare</span>
+    </div>
+
+    <div class="cards-grid" id="services-list">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TRACKING PAGE ===================== -->
+<div id="page-tracking" class="page" style="padding-top:64px;">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">📍 Application Tracking</div>
+      <h2>Track Your Application</h2>
+      <p>Real-time status updates for all your service requests</p>
+    </div>
+
+    <div class="panel" style="max-width:600px;margin:0 auto 2rem;">
+      <div style="display:flex;gap:10px;">
+        <input class="form-input" placeholder="Enter Application ID (e.g. CE-2025-087634)" id="trackInput">
+        <button class="btn btn-primary" onclick="doTrack()">Track →</button>
+      </div>
+    </div>
+
+    <div id="tracking-result" style="display:none;max-width:700px;margin:0 auto;">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;flex-wrap:gap;gap:1rem;">
+          <div>
+            <div style="font-size:12px;color:var(--text3);margin-bottom:4px;">Application ID</div>
+            <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;">CE-2025-087634</div>
+            <div style="font-size:13px;color:var(--text2);margin-top:4px;">Income Certificate — Revenue Department</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="badge badge-warning" style="font-size:13px;padding:6px 14px;">Under Review</span>
+            <div style="font-size:12px;color:var(--text3);margin-top:6px;">Est. completion: 25 May 2025</div>
+          </div>
+        </div>
+
+        <div style="background:var(--surface);border-radius:var(--r);padding:1.25rem;margin-bottom:1.5rem;">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;font-size:13px;">
+            <div><div style="color:var(--text3);margin-bottom:2px;">Applicant</div><div style="font-weight:600;">Rajesh Kumar Sharma</div></div>
+            <div><div style="color:var(--text3);margin-bottom:2px;">Applied On</div><div style="font-weight:600;">10 May 2025</div></div>
+            <div><div style="color:var(--text3);margin-bottom:2px;">Officer</div><div style="font-weight:600;">Mrs. S. Patil</div></div>
+          </div>
+        </div>
+
+        <div class="panel-title">Application Progress</div>
+        <ul class="timeline">
+          <li>
+            <div class="tl-line done-line"></div>
+            <div class="tl-dot done">✓</div>
+            <div class="tl-content">
+              <div class="tl-title">Application Submitted</div>
+              <div class="tl-sub">10 May 2025, 10:32 AM · Online Portal</div>
+            </div>
+          </li>
+          <li>
+            <div class="tl-line done-line"></div>
+            <div class="tl-dot done">✓</div>
+            <div class="tl-content">
+              <div class="tl-title">Documents Verified</div>
+              <div class="tl-sub">11 May 2025, 02:15 PM · Aadhaar, Ration Card verified</div>
+            </div>
+          </li>
+          <li>
+            <div class="tl-line"></div>
+            <div class="tl-dot active">⟳</div>
+            <div class="tl-content">
+              <div class="tl-title">Under Field Review</div>
+              <div class="tl-sub">Assigned to Officer: Mrs. S. Patil — In Progress</div>
+            </div>
+          </li>
+          <li>
+            <div class="tl-line"></div>
+            <div class="tl-dot pending">4</div>
+            <div class="tl-content">
+              <div class="tl-title">Approval by Tehsildar</div>
+              <div class="tl-sub">Awaiting senior officer sign-off</div>
+            </div>
+          </li>
+          <li>
+            <div class="tl-dot pending">5</div>
+            <div class="tl-content">
+              <div class="tl-title">Certificate Issued</div>
+              <div class="tl-sub">Digital certificate available for download</div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="alert alert-info" style="margin-top:1.5rem;">
+          <span>💬</span>
+          <span><strong>Officer Remark:</strong> Documents are in order. Field verification pending. Expected sign-off by 20 May 2025.</span>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:1.25rem;">
+          <button class="btn btn-ghost btn-sm">📥 Download Acknowledgment</button>
+          <button class="btn btn-outline btn-sm" onclick="showPage('complaints')">Raise Issue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Applications -->
+    <div style="max-width:900px;margin:0 auto;">
+      <div class="panel">
+        <div class="panel-title">My Applications</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>App ID</th><th>Service</th><th>Department</th><th>Date</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-primary">CE-2025-087634</td>
+                <td>Income Certificate</td>
+                <td>Revenue</td>
+                <td>10 May 2025</td>
+                <td><span class="badge badge-warning">Under Review</span></td>
+                <td><button class="btn btn-ghost btn-sm" onclick="doTrack()">Track</button></td>
+              </tr>
+              <tr>
+                <td class="td-primary">CE-2025-081209</td>
+                <td>Domicile Certificate</td>
+                <td>Revenue</td>
+                <td>02 May 2025</td>
+                <td><span class="badge badge-success">Approved</span></td>
+                <td><button class="btn btn-ghost btn-sm">Download</button></td>
+              </tr>
+              <tr>
+                <td class="td-primary">CE-2025-074893</td>
+                <td>Birth Certificate</td>
+                <td>Municipal Corp</td>
+                <td>15 Apr 2025</td>
+                <td><span class="badge badge-success">Issued</span></td>
+                <td><button class="btn btn-ghost btn-sm">Download</button></td>
+              </tr>
+              <tr>
+                <td class="td-primary">CE-2025-068401</td>
+                <td>Scholarship Application</td>
+                <td>Education Dept</td>
+                <td>28 Mar 2025</td>
+                <td><span class="badge badge-danger">Rejected</span></td>
+                <td><button class="btn btn-ghost btn-sm">Reapply</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== CITIZEN DASHBOARD ===================== -->
+<div id="page-dashboard" class="page">
+  <div class="dash-layout">
+    <div class="dash-main">
+      <!-- GREETING -->
+      <div class="panel" style="background:linear-gradient(135deg,rgba(79,142,247,.08),rgba(124,77,255,.08));border-color:rgba(79,142,247,.2);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+          <div>
+            <div style="font-size:13px;color:var(--text3);margin-bottom:.25rem;">Good morning,</div>
+            <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;">Rajesh Kumar Sharma 👋</div>
+            <div style="font-size:13px;color:var(--text2);margin-top:.3rem;">Citizen ID: MH-2021-0048392 &nbsp;·&nbsp; Pune District</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary btn-sm" onclick="openModal('applyModal')">+ Apply for Service</button>
+            <button class="btn btn-ghost btn-sm" onclick="showPage('tracking')">Track Status</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- METRICS -->
+      <div class="metrics-grid">
+        <div class="metric" style="--metric-color:var(--accent)">
+          <div class="metric-label">Total Applications</div>
+          <div class="metric-val">12</div>
+          <div class="metric-change up">↑ 3 this month</div>
+        </div>
+        <div class="metric" style="--metric-color:var(--warning)">
+          <div class="metric-label">Pending</div>
+          <div class="metric-val">3</div>
+          <div class="metric-change" style="color:var(--text3);">Awaiting review</div>
+        </div>
+        <div class="metric" style="--metric-color:var(--success)">
+          <div class="metric-label">Approved</div>
+          <div class="metric-val">8</div>
+          <div class="metric-change up">↑ 2 this week</div>
+        </div>
+        <div class="metric" style="--metric-color:var(--accent3)">
+          <div class="metric-label">Certificates</div>
+          <div class="metric-val">6</div>
+          <div class="metric-change" style="color:var(--text3);">Available to download</div>
+        </div>
+      </div>
+
+      <!-- RECENT APPLICATIONS -->
+      <div class="panel">
+        <div class="panel-title">Recent Applications <button class="btn btn-ghost btn-sm" onclick="showPage('tracking')">View All →</button></div>
+        <div style="display:flex;flex-direction:column;gap:.75rem;">
+          <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--surface);border-radius:var(--r2);">
+            <div class="avatar av-blue">IC</div>
+            <div style="flex:1;">
+              <div style="font-size:14px;font-weight:600;">Income Certificate</div>
+              <div style="font-size:12px;color:var(--text3);">CE-2025-087634 · 10 May 2025</div>
+            </div>
+            <span class="badge badge-warning">Under Review</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--surface);border-radius:var(--r2);">
+            <div class="avatar av-green">DC</div>
+            <div style="flex:1;">
+              <div style="font-size:14px;font-weight:600;">Domicile Certificate</div>
+              <div style="font-size:12px;color:var(--text3);">CE-2025-081209 · 02 May 2025</div>
+            </div>
+            <span class="badge badge-success">Approved</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--surface);border-radius:var(--r2);">
+            <div class="avatar av-amber">SA</div>
+            <div style="flex:1;">
+              <div style="font-size:14px;font-weight:600;">Scholarship Application</div>
+              <div style="font-size:12px;color:var(--text3);">CE-2025-068401 · 28 Mar 2025</div>
+            </div>
+            <span class="badge badge-danger">Rejected</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- APPOINTMENTS -->
+      <div class="panel">
+        <div class="panel-title">Upcoming Appointments</div>
+        <div style="display:flex;flex-direction:column;gap:.75rem;">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid rgba(79,142,247,.2);border-radius:var(--r2);background:rgba(79,142,247,.04);">
+            <div style="text-align:center;background:rgba(79,142,247,.12);border-radius:var(--r2);padding:8px 14px;min-width:56px;">
+              <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--accent);">22</div>
+              <div style="font-size:11px;color:var(--accent);font-weight:600;">MAY</div>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:14px;font-weight:600;">Biometric Verification</div>
+              <div style="font-size:12px;color:var(--text3);">Tehsildar Office, Pune · 11:00 AM · Token #47</div>
+            </div>
+            <button class="btn btn-ghost btn-sm">Reschedule</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:var(--r2);">
+            <div style="text-align:center;background:var(--surface2);border-radius:var(--r2);padding:8px 14px;min-width:56px;">
+              <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text2);">30</div>
+              <div style="font-size:11px;color:var(--text3);font-weight:600;">MAY</div>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:14px;font-weight:600;">DL Medical Test</div>
+              <div style="font-size:12px;color:var(--text3);">RTO Pune · 9:30 AM · Token #12</div>
+            </div>
+            <button class="btn btn-ghost btn-sm">Reschedule</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-side">
+      <!-- QUICK ACTIONS -->
+      <div class="panel">
+        <div class="panel-title">Quick Actions</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="btn btn-outline" style="flex-direction:column;height:64px;font-size:12px;gap:4px;" onclick="openModal('applyModal')">
+            <span style="font-size:18px;">📝</span> Apply
+          </button>
+          <button class="btn btn-outline" style="flex-direction:column;height:64px;font-size:12px;gap:4px;" onclick="showPage('payments')">
+            <span style="font-size:18px;">💳</span> Pay Fee
+          </button>
+          <button class="btn btn-outline" style="flex-direction:column;height:64px;font-size:12px;gap:4px;" onclick="showPage('documents')">
+            <span style="font-size:18px;">📥</span> Download
+          </button>
+          <button class="btn btn-outline" style="flex-direction:column;height:64px;font-size:12px;gap:4px;" onclick="showPage('complaints')">
+            <span style="font-size:18px;">📢</span> Grievance
+          </button>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="panel">
+        <div class="panel-title">Recent Alerts <span class="badge badge-danger" style="font-size:11px;">5 New</span></div>
+        <div class="notif-list">
+          <div class="notif-item unread">
+            <div class="notif-ico" style="background:rgba(79,142,247,.12)">📋</div>
+            <div class="notif-body">
+              <div class="notif-title">Application Update</div>
+              <div class="notif-text">CE-2025-087634 moved to Field Review</div>
+            </div>
+            <div class="notif-time">2h ago</div>
+          </div>
+          <div class="notif-item unread">
+            <div class="notif-ico" style="background:rgba(245,158,11,.12)">⚠️</div>
+            <div class="notif-body">
+              <div class="notif-title">Document Missing</div>
+              <div class="notif-text">Upload affidavit for Caste Cert</div>
+            </div>
+            <div class="notif-time">5h ago</div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-ico" style="background:rgba(34,197,94,.12)">✅</div>
+            <div class="notif-body">
+              <div class="notif-title">Certificate Ready</div>
+              <div class="notif-text">Domicile Certificate available</div>
+            </div>
+            <div class="notif-time">Yesterday</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE SNIPPET -->
+      <div class="panel">
+        <div class="panel-title">My Profile</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#fff;">RK</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;">Rajesh K. Sharma</div>
+            <div style="font-size:12px;color:var(--text3);">rajesh.sharma@gmail.com</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;font-size:13px;">
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--text3);">Aadhaar</span><span>XXXX-XXXX-8472</span></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--text3);">Mobile</span><span>+91 98765 43210</span></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--text3);">District</span><span>Pune, Maharashtra</span></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--text3);">KYC</span><span style="color:var(--success);font-weight:600;">✓ Verified</span></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:1rem;justify-content:center;" onclick="showPage('profile')">Edit Profile</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== COMPLAINTS PAGE ===================== -->
+<div id="page-complaints" class="page" style="padding-top:64px;">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">📢 Grievance Portal</div>
+      <h2>Submit a Complaint</h2>
+      <p>Raise issues with any government department — we respond within 72 hours</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 360px;gap:1.5rem;max-width:1000px;margin:0 auto;">
+      <div class="panel">
+        <div class="panel-title">New Grievance</div>
+        <div class="wizard-steps">
+          <div class="w-step">
+            <div class="w-circle current">1</div>
+            <div class="w-label current">Details</div>
+          </div>
+          <div class="w-sep"></div>
+          <div class="w-step">
+            <div class="w-circle">2</div>
+            <div class="w-label">Upload</div>
+          </div>
+          <div class="w-sep"></div>
+          <div class="w-step">
+            <div class="w-circle">3</div>
+            <div class="w-label">Review</div>
+          </div>
+          <div class="w-sep"></div>
+          <div class="w-step">
+            <div class="w-circle">4</div>
+            <div class="w-label">Submit</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Department</label>
+            <select class="form-input">
+              <option>Revenue Department</option>
+              <option>Transport Department</option>
+              <option>Municipal Corporation</option>
+              <option>Health Department</option>
+              <option>Education Department</option>
+              <option>Police Department</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Priority Level</label>
+            <select class="form-input">
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option>
+              <option>Urgent</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject of Complaint</label>
+          <input class="form-input" type="text" placeholder="Brief subject line">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Complaint Description</label>
+          <textarea class="form-input" placeholder="Describe your complaint in detail. Include date, location, and officer name if applicable..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Upload Supporting Documents / Proof</label>
+          <div class="upload-zone" onclick="alert('File picker would open here')">
+            <div class="upload-icon">📎</div>
+            <div class="upload-text">Click to upload or drag & drop</div>
+            <div class="upload-sub">PDF, JPG, PNG up to 10 MB</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="alert('Complaint submitted! Reference: GR-2025-' + Math.floor(Math.random()*99999))">Submit Grievance →</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+        <div class="panel">
+          <div class="panel-title">Active Complaints</div>
+          <div style="display:flex;flex-direction:column;gap:.75rem;">
+            <div style="padding:12px;background:var(--surface);border-radius:var(--r2);border-left:3px solid var(--danger);">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+                <div style="font-size:13px;font-weight:600;">Delay in Certificate</div>
+                <span class="priority-tag pri-high">High</span>
+              </div>
+              <div style="font-size:12px;color:var(--text3);">Revenue Dept · GR-2025-08231</div>
+              <div style="font-size:12px;color:var(--warning);margin-top:6px;">⏳ Under Investigation</div>
+            </div>
+            <div style="padding:12px;background:var(--surface);border-radius:var(--r2);border-left:3px solid var(--success);">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+                <div style="font-size:13px;font-weight:600;">Wrong Fee Charged</div>
+                <span class="priority-tag pri-low">Resolved</span>
+              </div>
+              <div style="font-size:12px;color:var(--text3);">Transport Dept · GR-2025-07102</div>
+              <div style="font-size:12px;color:var(--success);margin-top:6px;">✓ Resolved in 3 days</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Rate Resolution</div>
+          <div style="font-size:13px;color:var(--text3);margin-bottom:1rem;">How was GR-2025-07102 resolved?</div>
+          <div class="stars" style="margin-bottom:1rem;">
+            <span style="font-size:24px;cursor:pointer">⭐</span>
+            <span style="font-size:24px;cursor:pointer">⭐</span>
+            <span style="font-size:24px;cursor:pointer">⭐</span>
+            <span style="font-size:24px;cursor:pointer">⭐</span>
+            <span style="font-size:24px;cursor:pointer;opacity:.3">⭐</span>
+          </div>
+          <textarea class="form-input" placeholder="Share your feedback..." style="min-height:70px;"></textarea>
+          <button class="btn btn-ghost btn-sm" style="margin-top:.75rem;width:100%;justify-content:center;">Submit Feedback</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== DOCUMENT VAULT ===================== -->
+<div id="page-documents" class="page" style="padding-top:64px;">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">📁 Document Vault</div>
+      <h2>My Digital Documents</h2>
+      <p>Securely stored, government-verified documents</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 300px;gap:1.5rem;">
+      <div>
+        <div class="panel">
+          <div class="panel-title">My Documents (6)</div>
+          <div class="doc-grid">
+            <div class="doc-card">
+              <div class="doc-icon">🆔</div>
+              <div class="doc-name">Aadhaar Card</div>
+              <div class="doc-size">UIDAI • Verified</div>
+              <div class="doc-status"><span class="badge badge-success">✓ Verified</span></div>
+            </div>
+            <div class="doc-card">
+              <div class="doc-icon">📋</div>
+              <div class="doc-name">PAN Card</div>
+              <div class="doc-size">Income Tax Dept</div>
+              <div class="doc-status"><span class="badge badge-success">✓ Verified</span></div>
+            </div>
+            <div class="doc-card">
+              <div class="doc-icon">📜</div>
+              <div class="doc-name">Birth Certificate</div>
+              <div class="doc-size">Municipal Corp • 2.1 MB</div>
+              <div class="doc-status"><span class="badge badge-success">✓ Issued</span></div>
+            </div>
+            <div class="doc-card">
+              <div class="doc-icon">🏠</div>
+              <div class="doc-name">Domicile Cert.</div>
+              <div class="doc-size">Revenue Dept • 1.8 MB</div>
+              <div class="doc-status"><span class="badge badge-success">✓ Issued</span></div>
+            </div>
+            <div class="doc-card">
+              <div class="doc-icon">🚗</div>
+              <div class="doc-name">Driving License</div>
+              <div class="doc-size">RTO Pune • 2.4 MB</div>
+              <div class="doc-status"><span class="badge badge-warning">⟳ Renewal</span></div>
+            </div>
+            <div class="doc-card">
+              <div class="doc-icon">🍽️</div>
+              <div class="doc-name">Ration Card</div>
+              <div class="doc-size">Civil Supplies • 1.2 MB</div>
+              <div class="doc-status"><span class="badge badge-info">Active</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:1.25rem;">
+          <div class="panel-title">Upload New Document</div>
+          <div class="form-row" style="margin-bottom:1rem;">
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">Document Type</label>
+              <select class="form-input">
+                <option>Aadhaar Card</option>
+                <option>PAN Card</option>
+                <option>Passport</option>
+                <option>Voter ID</option>
+                <option>Other Certificate</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">Issuing Authority</label>
+              <input class="form-input" type="text" placeholder="e.g. UIDAI, Revenue Dept">
+            </div>
+          </div>
+          <div class="upload-zone" onclick="alert('File picker')">
+            <div class="upload-icon">📤</div>
+            <div class="upload-text">Drag & drop or click to upload</div>
+            <div class="upload-sub">PDF, JPG, PNG — Max 10 MB</div>
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-top:1rem;">Upload & Verify</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-title">Storage Used</div>
+          <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:.25rem;">11.5 <span style="font-size:16px;color:var(--text3);">/ 100 MB</span></div>
+          <div class="progress-wrap"><div class="progress-fill fill-accent" style="width:11.5%"></div></div>
+          <div style="font-size:12px;color:var(--text3);margin-top:.5rem;">6 documents stored</div>
+        </div>
+        <div class="panel" style="margin-top:1.25rem;">
+          <div class="panel-title">Recent Receipts</div>
+          <div style="display:flex;flex-direction:column;gap:.6rem;font-size:13px;">
+            <div style="display:flex;justify-content:space-between;padding:8px;background:var(--surface);border-radius:var(--r2);">
+              <div><div style="font-weight:600;">Income Cert Fee</div><div style="color:var(--text3);font-size:11px;">10 May 2025</div></div>
+              <div style="color:var(--success);font-weight:700;">₹ 50</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:8px;background:var(--surface);border-radius:var(--r2);">
+              <div><div style="font-weight:600;">DL Renewal Fee</div><div style="color:var(--text3);font-size:11px;">01 Apr 2025</div></div>
+              <div style="color:var(--success);font-weight:700;">₹ 400</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAYMENTS PAGE ===================== -->
+<div id="page-payments" class="page" style="padding-top:64px;">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">💳 Payments</div>
+      <h2>Service Fee Payment</h2>
+      <p>Pay government service fees securely</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:900px;margin:0 auto;">
+      <div>
+        <div class="payment-card">
+          <div class="panel-title" style="margin-bottom:1.25rem;">Fee Breakdown</div>
+          <div class="fee-row"><span>Service: Income Certificate</span><span>₹ 50.00</span></div>
+          <div class="fee-row"><span>Processing Fee</span><span>₹ 10.00</span></div>
+          <div class="fee-row"><span>GST (18%)</span><span>₹ 10.80</span></div>
+          <div class="fee-row"><span>Convenience Fee</span><span>₹ 5.00</span></div>
+          <div class="fee-row" style="border-top:1px solid var(--border2);margin-top:.5rem;padding-top:.6rem;"><span>Total Payable</span><span style="color:var(--accent);">₹ 75.80</span></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Payment Method</div>
+          <div style="display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.25rem;">
+            <label style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid rgba(79,142,247,.3);border-radius:var(--r2);background:rgba(79,142,247,.05);cursor:pointer;">
+              <input type="radio" name="pay" checked> <span style="font-size:14px;">💳 Debit/Credit Card</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:var(--r2);cursor:pointer;">
+              <input type="radio" name="pay"> <span style="font-size:14px;">📱 UPI / QR</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:var(--r2);cursor:pointer;">
+              <input type="radio" name="pay"> <span style="font-size:14px;">🏦 Net Banking</span>
+            </label>
+          </div>
+          <div class="form-group"><label class="form-label">Card Number</label><input class="form-input" placeholder="1234 5678 9012 3456"></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Expiry</label><input class="form-input" placeholder="MM / YY"></div>
+            <div class="form-group"><label class="form-label">CVV</label><input class="form-input" placeholder="***"></div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="alert('Payment of ₹75.80 processed! Transaction ID: TXN-2025-' + Math.floor(Math.random()*99999))">Pay ₹ 75.80 →</button>
+          <div style="text-align:center;font-size:11px;color:var(--text3);margin-top:.75rem;">🔒 256-bit SSL Encrypted · PCI DSS Compliant</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-title">Transaction History</div>
+          <div style="display:flex;flex-direction:column;gap:.6rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--surface);border-radius:var(--r2);font-size:13px;">
+              <div>
+                <div style="font-weight:600;">DL Renewal Fee</div>
+                <div style="color:var(--text3);font-size:11px;">TXN-2025-047823 · 01 Apr 2025</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="color:var(--success);font-weight:700;">₹ 400</div>
+                <span class="badge badge-success" style="font-size:10px;">Paid</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--surface);border-radius:var(--r2);font-size:13px;">
+              <div>
+                <div style="font-weight:600;">Birth Certificate</div>
+                <div style="color:var(--text3);font-size:11px;">TXN-2025-031209 · 15 Mar 2025</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="color:var(--success);font-weight:700;">₹ 50</div>
+                <span class="badge badge-success" style="font-size:10px;">Paid</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--surface);border-radius:var(--r2);font-size:13px;">
+              <div>
+                <div style="font-weight:600;">Property Tax Q1</div>
+                <div style="color:var(--text3);font-size:11px;">TXN-2025-018740 · 05 Feb 2025</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="color:var(--success);font-weight:700;">₹ 4,200</div>
+                <span class="badge badge-success" style="font-size:10px;">Paid</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:1.25rem;">
+          <div class="panel-title">Pending Dues</div>
+          <div class="alert alert-warning">
+            <span>⚠️</span><span>Water bill overdue by 5 days. Late fee may apply.</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;border:1px solid rgba(245,158,11,.25);border-radius:var(--r2);background:rgba(245,158,11,.04);">
+            <div><div style="font-size:13px;font-weight:600;">Water Bill — May 2025</div><div style="font-size:11px;color:var(--text3);">PCMC · Due: 10 May 2025</div></div>
+            <div style="text-align:right;"><div style="font-weight:700;color:var(--warning);">₹ 840</div><button class="btn btn-primary btn-sm" style="margin-top:4px;" onclick="alert('Redirecting to PCMC payment gateway...')">Pay Now</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NOTIFICATIONS PAGE ===================== -->
+<div id="page-notifications" class="page" style="padding-top:64px;">
+  <div class="section" style="max-width:780px;margin:0 auto;">
+    <div class="section-header">
+      <div class="section-tag">🔔 Notifications</div>
+      <h2>Notification Center</h2>
+      <p>All your application updates, alerts, and announcements</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active">All</button>
+      <button class="tab">Applications</button>
+      <button class="tab">Payments</button>
+      <button class="tab">Announcements</button>
+    </div>
+
+    <div class="notif-list">
+      <div class="notif-item unread">
+        <div class="notif-ico" style="background:rgba(79,142,247,.12);font-size:18px;">📋</div>
+        <div class="notif-body">
+          <div class="notif-title">Application Status Updated</div>
+          <div class="notif-text">Your Income Certificate (CE-2025-087634) has been moved to Field Review stage. Estimated completion: 25 May 2025.</div>
+        </div>
+        <div class="notif-time">2h ago</div>
+      </div>
+      <div class="notif-item unread">
+        <div class="notif-ico" style="background:rgba(245,158,11,.12);font-size:18px;">⚠️</div>
+        <div class="notif-body">
+          <div class="notif-title">Document Missing — Action Required</div>
+          <div class="notif-text">Please upload your affidavit for Caste Certificate application CE-2025-089012 within 7 days.</div>
+        </div>
+        <div class="notif-time">5h ago</div>
+      </div>
+      <div class="notif-item unread">
+        <div class="notif-ico" style="background:rgba(0,229,204,.12);font-size:18px;">📅</div>
+        <div class="notif-body">
+          <div class="notif-title">Appointment Reminder</div>
+          <div class="notif-text">Biometric verification at Tehsildar Office, Pune on 22 May at 11:00 AM. Token #47. Please bring original documents.</div>
+        </div>
+        <div class="notif-time">8h ago</div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-ico" style="background:rgba(34,197,94,.12);font-size:18px;">✅</div>
+        <div class="notif-body">
+          <div class="notif-title">Certificate Ready for Download</div>
+          <div class="notif-text">Your Domicile Certificate is now available. Download from Document Vault.</div>
+        </div>
+        <div class="notif-time">Yesterday</div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-ico" style="background:rgba(124,77,255,.12);font-size:18px;">📣</div>
+        <div class="notif-body">
+          <div class="notif-title">Government Announcement</div>
+          <div class="notif-text">New: Ration card update process now fully online. Visit ration.mahafood.gov.in for details.</div>
+        </div>
+        <div class="notif-time">2 days ago</div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-ico" style="background:rgba(239,68,68,.12);font-size:18px;">❌</div>
+        <div class="notif-body">
+          <div class="notif-title">Application Rejected</div>
+          <div class="notif-text">Scholarship Application CE-2025-068401 has been rejected. Reason: Income certificate mismatch. You may reapply.</div>
+        </div>
+        <div class="notif-time">3 days ago</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ADMIN DASHBOARD ===================== -->
+<div id="page-admin" class="page" style="padding-top:64px;">
+  <div class="dash-layout">
+    <div class="dash-main">
+      <div class="panel" style="background:linear-gradient(135deg,rgba(124,77,255,.08),rgba(79,142,247,.08));border-color:rgba(124,77,255,.2);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+          <div>
+            <div style="font-size:13px;color:var(--text3);">Super Admin</div>
+            <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;">CivicEase Admin Portal</div>
+            <div style="font-size:13px;color:var(--text2);margin-top:.3rem;">District: Pune, Maharashtra · Last login: 16 May 2025</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost btn-sm">Export Report</button>
+            <button class="btn btn-primary btn-sm">+ New Announcement</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric" style="--metric-color:var(--accent)">
+          <div class="metric-label">Total Applications</div>
+          <div class="metric-val">8,342</div>
+          <div class="metric-change up">↑ 12% this month</div>
+        </div>
+        <div class="metric" style="--metric-color:var(--warning)">
+          <div class="metric-label">Pending Review</div>
+          <div class="metric-val">1,284</div>
+          <div class="metric-change down">↓ needs attention</div>
+        </div>
+        <div class="metric" style="--metric-color:var(--success)">
+          <div class="metric-label">Approved This Month</div>
+          <div class="metric-val">3,912</div>
+          <div class="metric-change up">↑ 8% vs last month</div>
+        </div>
+        <div class="metric" style="--metric-color:var(--accent3)">
+          <div class="metric-label">Revenue Collected</div>
+          <div class="metric-val">₹ 24.8L</div>
+          <div class="metric-change up">↑ 18% vs last month</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+        <div class="panel">
+          <div class="panel-title">Monthly Applications</div>
+          <div class="bar-chart" id="adminChart">
+            <div class="bar-group"><div class="bar" style="height:40%"></div><div class="bar-label">Jan</div></div>
+            <div class="bar-group"><div class="bar" style="height:55%"></div><div class="bar-label">Feb</div></div>
+            <div class="bar-group"><div class="bar" style="height:45%"></div><div class="bar-label">Mar</div></div>
+            <div class="bar-group"><div class="bar" style="height:70%"></div><div class="bar-label">Apr</div></div>
+            <div class="bar-group"><div class="bar" style="height:90%"></div><div class="bar-label">May</div></div>
+          </div>
+          <div style="font-size:12px;color:var(--text3);text-align:center;margin-top:.5rem;">Applications by month (2025)</div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Department Workload</div>
+          <div style="display:flex;flex-direction:column;gap:.6rem;">
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>Revenue Dept</span><span style="color:var(--text3);">3,240 apps</span></div><div class="progress-wrap"><div class="progress-fill fill-accent" style="width:78%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>Transport Dept</span><span style="color:var(--text3);">1,820 apps</span></div><div class="progress-wrap"><div class="progress-fill fill-accent" style="width:55%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>Education Dept</span><span style="color:var(--text3);">1,430 apps</span></div><div class="progress-wrap" style="background:rgba(34,197,94,.15)"><div class="progress-fill fill-success" style="width:43%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>Health Dept</span><span style="color:var(--text3);">980 apps</span></div><div class="progress-wrap" style="background:rgba(245,158,11,.15)"><div class="progress-fill fill-warning" style="width:30%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>Municipal Corp</span><span style="color:var(--text3);">872 apps</span></div><div class="progress-wrap"><div class="progress-fill fill-accent" style="width:26%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">All Applications Queue <span class="badge badge-warning">1,284 pending</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>App ID</th><th>Citizen</th><th>Service</th><th>Dept</th><th>Date</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="td-primary">CE-2025-089041</td><td>Priya Deshpande</td><td>Caste Certificate</td><td>Social Welfare</td><td>15 May</td><td><span class="badge badge-warning">Pending</span></td><td><button class="btn btn-ghost btn-sm" onclick="openModal('reviewModal')">Review</button></td></tr>
+              <tr><td class="td-primary">CE-2025-088932</td><td>Anil Kulkarni</td><td>Property Tax</td><td>Revenue</td><td>14 May</td><td><span class="badge badge-info">Verification</span></td><td><button class="btn btn-ghost btn-sm" onclick="openModal('reviewModal')">Review</button></td></tr>
+              <tr><td class="td-primary">CE-2025-088710</td><td>Meena Joshi</td><td>Scholarship</td><td>Education</td><td>13 May</td><td><span class="badge badge-success">Approved</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+              <tr><td class="td-primary">CE-2025-088601</td><td>Suresh Patil</td><td>DL Renewal</td><td>Transport</td><td>12 May</td><td><span class="badge badge-danger">Rejected</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+              <tr><td class="td-primary">CE-2025-088490</td><td>Kavita Rao</td><td>Birth Certificate</td><td>Municipal</td><td>11 May</td><td><span class="badge badge-warning">Pending</span></td><td><button class="btn btn-ghost btn-sm" onclick="openModal('reviewModal')">Review</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-side">
+      <div class="panel">
+        <div class="panel-title">Citizen Satisfaction</div>
+        <div style="text-align:center;padding:1rem 0;">
+          <div style="font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">4.7</div>
+          <div class="stars" style="justify-content:center;font-size:20px;margin:.5rem 0;">⭐⭐⭐⭐⭐</div>
+          <div style="font-size:12px;color:var(--text3);">Based on 12,840 ratings</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.4rem;margin-top:.5rem;">
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;"><span style="color:var(--gold);width:12px;">5★</span><div class="progress-wrap" style="flex:1"><div class="progress-fill" style="width:72%;background:var(--gold)"></div></div><span style="color:var(--text3);width:28px;">72%</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;"><span style="color:var(--gold);width:12px;">4★</span><div class="progress-wrap" style="flex:1"><div class="progress-fill" style="width:18%;background:var(--gold);opacity:.7"></div></div><span style="color:var(--text3);width:28px;">18%</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;"><span style="color:var(--gold);width:12px;">3★</span><div class="progress-wrap" style="flex:1"><div class="progress-fill" style="width:7%;background:var(--warning)"></div></div><span style="color:var(--text3);width:28px;">7%</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;"><span style="color:var(--text3);width:12px;">2★</span><div class="progress-wrap" style="flex:1"><div class="progress-fill" style="width:2%;background:var(--danger)"></div></div><span style="color:var(--text3);width:28px;">2%</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;"><span style="color:var(--text3);width:12px;">1★</span><div class="progress-wrap" style="flex:1"><div class="progress-fill" style="width:1%;background:var(--danger)"></div></div><span style="color:var(--text3);width:28px;">1%</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Complaints Overview</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;font-size:13px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:rgba(239,68,68,.06);border-radius:var(--r2);border-left:3px solid var(--danger);">
+            <span>Pending Escalations</span><span style="font-weight:700;color:var(--danger);">48</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:rgba(245,158,11,.06);border-radius:var(--r2);border-left:3px solid var(--warning);">
+            <span>Under Investigation</span><span style="font-weight:700;color:var(--warning);">134</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:rgba(34,197,94,.06);border-radius:var(--r2);border-left:3px solid var(--success);">
+            <span>Resolved This Month</span><span style="font-weight:700;color:var(--success);">892</span>
+          </div>
+        </div>
+        <div style="margin-top:1rem;font-size:12px;color:var(--text3);">Avg. resolution time</div>
+        <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--accent);">3.2 days</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Top Officers This Month</div>
+        <div style="display:flex;flex-direction:column;gap:.6rem;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--gold);width:20px;">1</div>
+            <div class="avatar av-blue">SP</div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:600;">S. Patil</div><div style="font-size:11px;color:var(--text3);">Revenue Dept · 284 processed</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--text3);width:20px;">2</div>
+            <div class="avatar av-purple">RD</div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:600;">R. Deshmukh</div><div style="font-size:11px;color:var(--text3);">Transport · 241 processed</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--text3);width:20px;">3</div>
+            <div class="avatar av-green">NK</div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:600;">N. Kulkarni</div><div style="font-size:11px;color:var(--text3);">Education · 198 processed</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== OFFICER PANEL ===================== -->
+<div id="page-officer" class="page" style="padding-top:64px;">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">👮 Officer Panel</div>
+      <h2>Application Review Queue</h2>
+      <p>Verify documents, approve or reject service requests</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 300px;gap:1.5rem;max-width:1100px;margin:0 auto;">
+      <div>
+        <div class="metrics-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="metric" style="--metric-color:var(--warning)"><div class="metric-label">Assigned</div><div class="metric-val">28</div></div>
+          <div class="metric" style="--metric-color:var(--success)"><div class="metric-label">Processed Today</div><div class="metric-val">12</div></div>
+          <div class="metric" style="--metric-color:var(--danger)"><div class="metric-label">Overdue</div><div class="metric-val">3</div></div>
+        </div>
+
+        <div class="panel" style="margin-top:1.25rem;">
+          <div class="panel-title">Pending Queue</div>
+          <div class="queue-item">
+            <div class="queue-avatar">PD</div>
+            <div class="queue-info">
+              <div class="queue-name">Priya Deshpande — Caste Certificate</div>
+              <div class="queue-meta">CE-2025-089041 · Submitted 15 May · ⚠️ 2 documents pending verification</div>
+            </div>
+            <div class="queue-actions">
+              <button class="btn btn-success btn-sm" onclick="openModal('reviewModal')">Review</button>
+            </div>
+          </div>
+          <div class="queue-item">
+            <div class="queue-avatar">AK</div>
+            <div class="queue-info">
+              <div class="queue-name">Anil Kulkarni — Property Tax</div>
+              <div class="queue-meta">CE-2025-088932 · Submitted 14 May · All docs received</div>
+            </div>
+            <div class="queue-actions">
+              <button class="btn btn-success btn-sm" onclick="openModal('reviewModal')">Review</button>
+            </div>
+          </div>
+          <div class="queue-item">
+            <div class="queue-avatar" style="background:linear-gradient(135deg,#ef4444,#f97316);">KR</div>
+            <div class="queue-info">
+              <div class="queue-name">Kavita Rao — Birth Certificate</div>
+              <div class="queue-meta">CE-2025-088490 · Submitted 11 May · <span style="color:var(--danger);">Overdue by 2 days</span></div>
+            </div>
+            <div class="queue-actions">
+              <button class="btn btn-success btn-sm" onclick="openModal('reviewModal')">Review</button>
+            </div>
+          </div>
+          <div class="queue-item">
+            <div class="queue-avatar" style="background:linear-gradient(135deg,#22c55e,#16a34a);">SM</div>
+            <div class="queue-info">
+              <div class="queue-name">Sachin More — Scholarship</div>
+              <div class="queue-meta">CE-2025-088110 · Submitted 10 May · Awaiting income proof</div>
+            </div>
+            <div class="queue-actions">
+              <button class="btn btn-success btn-sm" onclick="openModal('reviewModal')">Review</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:1.25rem;">
+          <div class="panel-title">Recent Actions</div>
+          <table>
+            <thead><tr><th>App ID</th><th>Citizen</th><th>Action</th><th>Date</th><th>Remarks</th></tr></thead>
+            <tbody>
+              <tr><td class="td-primary">CE-2025-088712</td><td>R. Sharma</td><td><span class="badge badge-success">Approved</span></td><td>15 May</td><td style="color:var(--text3);">All docs verified</td></tr>
+              <tr><td class="td-primary">CE-2025-088601</td><td>S. Patil</td><td><span class="badge badge-danger">Rejected</span></td><td>14 May</td><td style="color:var(--text3);">Mismatch in address</td></tr>
+              <tr><td class="td-primary">CE-2025-088120</td><td>M. Joshi</td><td><span class="badge badge-success">Approved</span></td><td>13 May</td><td style="color:var(--text3);">All clear</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-title">Quick Actions</div>
+          <div style="display:flex;flex-direction:column;gap:.6rem;">
+            <button class="btn btn-ghost" style="justify-content:flex-start;gap:10px;font-size:13px;"><span>📨</span> Send Notification to Citizen</button>
+            <button class="btn btn-ghost" style="justify-content:flex-start;gap:10px;font-size:13px;"><span>📅</span> Schedule Appointment</button>
+            <button class="btn btn-ghost" style="justify-content:flex-start;gap:10px;font-size:13px;"><span>⬆️</span> Escalate Case</button>
+            <button class="btn btn-ghost" style="justify-content:flex-start;gap:10px;font-size:13px;"><span>📥</span> Request Documents</button>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:1.25rem;">
+          <div class="panel-title">My Performance</div>
+          <div style="display:flex;flex-direction:column;gap:.75rem;font-size:13px;">
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span>Approval Rate</span><span style="color:var(--success);">84%</span></div><div class="progress-wrap"><div class="progress-fill fill-success" style="width:84%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span>Avg. Processing</span><span style="color:var(--accent);">2.4 days</span></div><div class="progress-wrap"><div class="progress-fill fill-accent" style="width:70%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span>Citizen Rating</span><span style="color:var(--gold);">4.8 ⭐</span></div><div class="progress-wrap"><div class="progress-fill" style="width:96%;background:var(--gold)"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ANALYTICS PAGE ===================== -->
+<div id="page-analytics" class="page" style="padding-top:64px;">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">📈 Analytics</div>
+      <h2>Portal Analytics Dashboard</h2>
+      <p>Real-time insights across departments, services and citizens</p>
+    </div>
+
+    <div class="metrics-grid" style="margin-bottom:1.5rem;">
+      <div class="metric" style="--metric-color:var(--accent)"><div class="metric-label">Total Registrations</div><div class="metric-val">24.8L</div><div class="metric-change up">↑ 22% YoY</div></div>
+      <div class="metric" style="--metric-color:var(--success)"><div class="metric-label">Services Completed</div><div class="metric-val">8.3L</div><div class="metric-change up">↑ 18% YoY</div></div>
+      <div class="metric" style="--metric-color:var(--accent3)"><div class="metric-label">Revenue FY25</div><div class="metric-val">₹ 4.2Cr</div><div class="metric-change up">↑ 31% YoY</div></div>
+      <div class="metric" style="--metric-color:var(--warning)"><div class="metric-label">Avg. Resolution</div><div class="metric-val">4.8 days</div><div class="metric-change down">↓ 15% faster</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+      <div class="panel">
+        <div class="panel-title">Applications — Monthly Trend</div>
+        <div class="bar-chart">
+          <div class="bar-group"><div class="bar" style="height:38%"></div><div class="bar-label">Jan</div></div>
+          <div class="bar-group"><div class="bar" style="height:52%"></div><div class="bar-label">Feb</div></div>
+          <div class="bar-group"><div class="bar" style="height:44%"></div><div class="bar-label">Mar</div></div>
+          <div class="bar-group"><div class="bar" style="height:68%"></div><div class="bar-label">Apr</div></div>
+          <div class="bar-group"><div class="bar" style="height:92%"></div><div class="bar-label">May</div></div>
+          <div class="bar-group"><div class="bar bar2" style="height:30%"></div><div class="bar-label">Jun*</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;margin-top:.75rem;font-size:12px;color:var(--text3);">
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:var(--accent);display:inline-block;"></span> Applied</span>
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:var(--accent3);display:inline-block;"></span> Projected</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Top Services by Demand</div>
+        <div style="display:flex;flex-direction:column;gap:.6rem;">
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>Income Certificate</span><span style="color:var(--text3);">1,84,230</span></div><div class="progress-wrap"><div class="progress-fill fill-accent" style="width:88%"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>Property Tax Payment</span><span style="color:var(--text3);">1,42,890</span></div><div class="progress-wrap"><div class="progress-fill fill-accent" style="width:72%"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>Caste Certificate</span><span style="color:var(--text3);">98,410</span></div><div class="progress-wrap"><div class="progress-fill fill-success" style="width:56%"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>Birth Certificate</span><span style="color:var(--text3);">84,200</span></div><div class="progress-wrap"><div class="progress-fill fill-success" style="width:48%"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>Scholarship Application</span><span style="color:var(--text3);">71,830</span></div><div class="progress-wrap"><div class="progress-fill fill-warning" style="width:38%"></div></div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Complaint Resolution Rate</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;text-align:center;padding:.5rem 0;">
+          <div><div style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--success);">94.2%</div><div style="font-size:12px;color:var(--text3);">Resolution Rate</div></div>
+          <div><div style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--accent);">3.2d</div><div style="font-size:12px;color:var(--text3);">Avg. Resolution Time</div></div>
+        </div>
+        <div class="bar-chart" style="height:80px;">
+          <div class="bar-group"><div class="bar bar2" style="height:70%"></div><div class="bar-label">Jan</div></div>
+          <div class="bar-group"><div class="bar bar2" style="height:80%"></div><div class="bar-label">Feb</div></div>
+          <div class="bar-group"><div class="bar bar2" style="height:75%"></div><div class="bar-label">Mar</div></div>
+          <div class="bar-group"><div class="bar bar2" style="height:90%"></div><div class="bar-label">Apr</div></div>
+          <div class="bar-group"><div class="bar bar2" style="height:94%"></div><div class="bar-label">May</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Revenue Collection (₹ Lakhs)</div>
+        <div class="bar-chart">
+          <div class="bar-group"><div class="bar" style="height:35%"></div><div class="bar-label">Jan</div></div>
+          <div class="bar-group"><div class="bar" style="height:48%"></div><div class="bar-label">Feb</div></div>
+          <div class="bar-group"><div class="bar" style="height:55%"></div><div class="bar-label">Mar</div></div>
+          <div class="bar-group"><div class="bar" style="height:72%"></div><div class="bar-label">Apr</div></div>
+          <div class="bar-group"><div class="bar" style="height:88%"></div><div class="bar-label">May</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin-top:.75rem;text-align:center;font-size:12px;">
+          <div><div style="font-weight:700;color:var(--accent);">₹ 18.4L</div><div style="color:var(--text3);">Certificates</div></div>
+          <div><div style="font-weight:700;color:var(--accent3);">₹ 14.2L</div><div style="color:var(--text3);">Licenses</div></div>
+          <div><div style="font-weight:700;color:var(--warning);">₹ 9.8L</div><div style="color:var(--text3);">Utilities</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PROFILE PAGE ===================== -->
+<div id="page-profile" class="page" style="padding-top:64px;">
+  <div class="section" style="max-width:800px;margin:0 auto;">
+    <div class="section-header">
+      <div class="section-tag">👤 My Profile</div>
+      <h2>Personal Information</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:200px 1fr;gap:1.5rem;">
+      <div>
+        <div class="panel" style="text-align:center;">
+          <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:28px;color:#fff;margin:0 auto 1rem;">RK</div>
+          <div style="font-size:15px;font-weight:700;">Rajesh Kumar Sharma</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px;">MH-2021-0048392</div>
+          <div style="margin-top:.75rem;"><span class="badge badge-success">KYC Verified</span></div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:1rem;width:100%;justify-content:center;">Change Photo</button>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <div class="panel-title">Edit Personal Details</div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First Name</label><input class="form-input" value="Rajesh Kumar"></div>
+            <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" value="Sharma"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Mobile Number</label><input class="form-input" value="+91 98765 43210"></div>
+            <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" value="rajesh.sharma@gmail.com"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Address</label><textarea class="form-input" style="min-height:70px;">Flat 4B, Shivaji Nagar, Pune - 411005, Maharashtra</textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Date of Birth</label><input class="form-input" type="date" value="1985-04-15"></div>
+            <div class="form-group"><label class="form-label">Language Preference</label>
+              <select class="form-input"><option>English</option><option>मराठी (Marathi)</option><option>हिंदी (Hindi)</option></select>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="justify-content:center;" onclick="alert('Profile updated successfully!')">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SETTINGS PAGE ===================== -->
+<div id="page-settings" class="page" style="padding-top:64px;">
+  <div class="section" style="max-width:700px;margin:0 auto;">
+    <div class="section-header">
+      <div class="section-tag">🔧 Settings</div>
+      <h2>Account Settings</h2>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <div class="panel">
+        <div class="panel-title">Security Settings</div>
+        <div style="display:flex;flex-direction:column;gap:.75rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--surface);border-radius:var(--r2);">
+            <div><div style="font-size:14px;font-weight:600;">Two-Factor Authentication</div><div style="font-size:12px;color:var(--text3);">Extra layer of security via OTP</div></div>
+            <div style="width:44px;height:24px;background:var(--success);border-radius:12px;position:relative;cursor:pointer;"><div style="width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;right:3px;top:3px;"></div></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--surface);border-radius:var(--r2);">
+            <div><div style="font-size:14px;font-weight:600;">Email Notifications</div><div style="font-size:12px;color:var(--text3);">Receive updates via email</div></div>
+            <div style="width:44px;height:24px;background:var(--success);border-radius:12px;position:relative;cursor:pointer;"><div style="width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;right:3px;top:3px;"></div></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--surface);border-radius:var(--r2);">
+            <div><div style="font-size:14px;font-weight:600;">SMS Alerts</div><div style="font-size:12px;color:var(--text3);">SMS for application updates</div></div>
+            <div style="width:44px;height:24px;background:var(--surface2);border-radius:12px;position:relative;cursor:pointer;border:1px solid var(--border2);"><div style="width:18px;height:18px;background:var(--text3);border-radius:50%;position:absolute;left:3px;top:2px;"></div></div>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:1rem;">
+          <label class="form-label">Change Password</label>
+          <input class="form-input" type="password" placeholder="Current password">
+        </div>
+        <div class="form-row">
+          <div class="form-group"><input class="form-input" type="password" placeholder="New password"></div>
+          <div class="form-group"><input class="form-input" type="password" placeholder="Confirm new password"></div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="alert('Password changed successfully!')">Update Password</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Linked Documents</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;font-size:13px;">
+          <div style="display:flex;justify-content:space-between;padding:8px;background:rgba(34,197,94,.05);border-radius:var(--r2);">
+            <span>Aadhaar Card</span><span class="badge badge-success">✓ Linked</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px;background:rgba(34,197,94,.05);border-radius:var(--r2);">
+            <span>PAN Card</span><span class="badge badge-success">✓ Linked</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px;background:var(--surface);border-radius:var(--r2);">
+            <span>Voter ID</span><span class="badge badge-info">Link Now</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title" style="color:var(--danger);">Danger Zone</div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-danger btn-sm" onclick="confirm('Delete account? This cannot be undone.')">Delete Account</button>
+          <button class="btn btn-ghost btn-sm">Download My Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ===================== MODALS ===================== -->
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Sign In to CivicEase</div>
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    </div>
+    <div class="form-group"><label class="form-label">Mobile / Aadhaar / Email</label><input class="form-input" placeholder="Enter your ID"></div>
+    <div class="form-group"><label class="form-label">Password / OTP</label><input class="form-input" type="password" placeholder="Enter password"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox"> Remember me</label>
+      <a style="font-size:13px;color:var(--accent);cursor:pointer;">Forgot Password?</a>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="closeModal('loginModal');showPage('dashboard')">Sign In →</button>
+    <div style="text-align:center;font-size:13px;color:var(--text3);margin-top:1rem;">No account? <a style="color:var(--accent);cursor:pointer;" onclick="closeModal('loginModal');openModal('registerModal')">Register now</a></div>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Create Your Account</div>
+      <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">First Name</label><input class="form-input" placeholder="Rahul"></div>
+      <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" placeholder="Sharma"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Aadhaar Number</label><input class="form-input" placeholder="XXXX XXXX XXXX"></div>
+    <div class="form-group"><label class="form-label">Mobile Number</label><input class="form-input" placeholder="+91 98765 XXXXX"></div>
+    <div class="form-group"><label class="form-label">Email</label><input class="form-input" placeholder="you@email.com"></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="closeModal('registerModal');showPage('dashboard')">Register & Continue →</button>
+    <div style="text-align:center;font-size:12px;color:var(--text3);margin-top:.75rem;">By registering, you agree to Terms of Service</div>
+  </div>
+</div>
+
+<!-- APPLY MODAL -->
+<div class="modal-overlay" id="applyModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Quick Apply — Income Certificate</div>
+      <button class="modal-close" onclick="closeModal('applyModal')">✕</button>
+    </div>
+    <div class="wizard-steps">
+      <div class="w-step"><div class="w-circle current">1</div><div class="w-label current">Details</div></div>
+      <div class="w-sep"></div>
+      <div class="w-step"><div class="w-circle">2</div><div class="w-label">Docs</div></div>
+      <div class="w-sep"></div>
+      <div class="w-step"><div class="w-circle">3</div><div class="w-label">Pay</div></div>
+      <div class="w-sep"></div>
+      <div class="w-step"><div class="w-circle">4</div><div class="w-label">Done</div></div>
+    </div>
+    <div class="alert alert-info"><span>ℹ️</span><span>Required: Aadhaar Card, Ration Card, Recent Photo</span></div>
+    <div class="form-group"><label class="form-label">Applicant Full Name</label><input class="form-input" value="Rajesh Kumar Sharma"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Purpose</label>
+        <select class="form-input"><option>Education Admission</option><option>Scholarship</option><option>Government Scheme</option><option>Bank Loan</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Annual Income (approx)</label><input class="form-input" placeholder="₹ 1,20,000"></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('applyModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('applyModal');alert('Application submitted! ID: CE-2025-' + (Math.floor(Math.random()*99999)+90000))">Submit Application →</button>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW MODAL (Admin) -->
+<div class="modal-overlay" id="reviewModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Review Application — CE-2025-089041</div>
+      <button class="modal-close" onclick="closeModal('reviewModal')">✕</button>
+    </div>
+    <div style="background:var(--surface);border-radius:var(--r2);padding:1rem;margin-bottom:1.25rem;font-size:13px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;">
+        <div><span style="color:var(--text3);">Citizen:</span> Priya Deshpande</div>
+        <div><span style="color:var(--text3);">Service:</span> Caste Certificate</div>
+        <div><span style="color:var(--text3);">Applied:</span> 15 May 2025</div>
+        <div><span style="color:var(--text3);">Department:</span> Social Welfare</div>
+      </div>
+    </div>
+    <div style="margin-bottom:1rem;">
+      <div style="font-size:13px;font-weight:600;margin-bottom:.5rem;">Document Checklist</div>
+      <div style="display:flex;flex-direction:column;gap:.4rem;">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;"><input type="checkbox" checked> Aadhaar Card — <span style="color:var(--success);">Verified</span></label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;"><input type="checkbox" checked> Birth Certificate — <span style="color:var(--success);">Verified</span></label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;"><input type="checkbox"> Affidavit — <span style="color:var(--danger);">Pending</span></label>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Officer Remarks</label><textarea class="form-input" placeholder="Add your review remarks here..."></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn btn-danger btn-sm" onclick="closeModal('reviewModal');alert('Application rejected and citizen notified.')">Reject</button>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('reviewModal')">Request More Docs</button>
+      <button class="btn btn-success btn-sm" onclick="closeModal('reviewModal');alert('Application approved! Certificate will be generated.')">Approve ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI ASSISTANT WIDGET -->
+<div class="ai-widget">
+  <div class="ai-panel" id="aiPanel">
+    <div class="ai-header">
+      <div class="ai-avatar">🤖</div>
+      <div>
+        <div class="ai-name">CivicBot</div>
+        <div class="ai-status"><span class="badge-dot"></span> Online · AI Assistant</div>
+      </div>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg bot">Hello! I'm CivicBot 👋 I can help you find services, track applications, or guide you through any process. What do you need?</div>
+    </div>
+    <div class="ai-input-row">
+      <input class="ai-input" id="aiInput" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')sendAI()">
+      <button class="ai-send" onclick="sendAI()">➤</button>
+    </div>
+  </div>
+  <button class="ai-btn" onclick="toggleAI()" title="AI Assistant">🤖</button>
+</div>
+
+<script>
+// PAGE NAVIGATION
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + name);
+  if (page) { page.classList.add('active'); window.scrollTo(0,0); }
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+}
+
+// SIDEBAR
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('main').classList.toggle('shifted'); }
+function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('main').classList.remove('shifted'); }
+
+// MODAL
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', function(e){ if(e.target===this) this.classList.remove('open'); }));
+
+// TRACKING
+function doTrack() {
+  const r = document.getElementById('tracking-result');
+  const v = document.getElementById('trackInput').value.trim();
+  if (!v) { alert('Please enter an Application ID'); return; }
+  r.style.display = 'block';
+  r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// CHIPS FILTER
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', function(){ 
+  document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+  this.classList.add('active');
+}));
+
+// TABS
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', function(){
+  this.closest('.tabs').querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  this.classList.add('active');
+}));
+
+// BUILD SERVICE CARDS
+const services = [
+  {name:'Income Certificate',dept:'Revenue Department',time:'7–10 days',fee:'₹ 50',status:'active'},
+  {name:'Caste Certificate',dept:'Social Welfare Dept',time:'10–15 days',fee:'₹ 30',status:'active'},
+  {name:'Domicile Certificate',dept:'Revenue Department',time:'7 days',fee:'₹ 50',status:'active'},
+  {name:'Birth Certificate',dept:'Municipal Corporation',time:'3–5 days',fee:'₹ 100',status:'active'},
+  {name:'Death Certificate',dept:'Municipal Corporation',time:'3–5 days',fee:'₹ 100',status:'active'},
+  {name:'Driving License Renewal',dept:'Transport Department',time:'21 days',fee:'₹ 400',status:'moderate'},
+  {name:'Property Tax Payment',dept:'Revenue Department',time:'Instant',fee:'Varies',status:'active'},
+  {name:'Water Bill Payment',dept:'PCMC',time:'Instant',fee:'Varies',status:'active'},
+  {name:'Land Record Extract',dept:'Land Records Dept',time:'5–7 days',fee:'₹ 25',status:'active'},
+  {name:'Scholarship Application',dept:'Education Dept',time:'30–45 days',fee:'₹ 0',status:'active'},
+  {name:'Ration Card Update',dept:'Food & Civil Supplies',time:'15–20 days',fee:'₹ 20',status:'active'},
+  {name:'Senior Citizen Scheme',dept:'Social Welfare',time:'21–30 days',fee:'₹ 0',status:'active'},
+];
+const sl = document.getElementById('services-list');
+if (sl) {
+  sl.innerHTML = services.map(s => `
+    <div class="card">
+      <div class="card-header">
+        <div><div class="card-title">${s.name}</div><div style="font-size:12px;color:var(--text3);margin-top:2px;">${s.dept}</div></div>
+        <span class="badge ${s.status==='active'?'badge-success':'badge-warning'}">${s.status==='active'?'Active':'Moderate'}</span>
+      </div>
+      <div class="card-meta">
+        <div class="meta-item"><div class="meta-label">Processing</div><div class="meta-value">${s.time}</div></div>
+        <div class="meta-item"><div class="meta-label">Fee</div><div class="meta-value">${s.fee}</div></div>
+      </div>
+      <div class="card-footer">
+        <button class="btn btn-ghost btn-sm">Details</button>
+        <button class="btn btn-primary btn-sm" onclick="openModal('applyModal')">Apply Now →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// AI CHATBOT
+const aiReplies = [
+  'To apply for an Income Certificate, go to Services → Certificates → Income Certificate. You\'ll need Aadhaar and Ration Card.',
+  'You can track your application under the "Track Application" section. Enter your Application ID to see real-time status.',
+  'Service fees vary by category. Most certificates cost ₹30–₹100. You can pay online via UPI, card, or net banking.',
+  'Processing time depends on the service. Certificates typically take 7–15 days. You\'ll get SMS/email updates.',
+  'To raise a grievance, go to the Grievances section. Select department and priority level, then submit your complaint.',
+];
+let aiIdx = 0;
+function toggleAI() { document.getElementById('aiPanel').classList.toggle('open'); }
+function sendAI() {
+  const inp = document.getElementById('aiInput');
+  const msgs = document.getElementById('aiMessages');
+  if (!inp.value.trim()) return;
+  msgs.innerHTML += `<div class="ai-msg user">${inp.value}</div>`;
+  inp.value = '';
+  setTimeout(() => {
+    msgs.innerHTML += `<div class="ai-msg bot">${aiReplies[aiIdx % aiReplies.length]}</div>`;
+    aiIdx++;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 600);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+// Animate bars on page load
+setTimeout(() => {
+  document.querySelectorAll('.bar').forEach(b => {
+    const h = b.style.height;
+    b.style.height = '0%';
+    setTimeout(() => { b.style.height = h; }, 100);
+  });
+}, 300);
+</script>
+</body>
+</html>
