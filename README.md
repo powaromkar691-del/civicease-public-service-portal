@@ -1,7 +1,9 @@
 # CivicEase — Public Service Portal
 
 <p align="center"><strong>A considered, citizen-first interface for everyday public services.</strong></p>
-<p align="center"><a href="https://civicease-public-service-portal.netlify.app"><strong>Netlify site URL ↗ (first publish pending)</strong></a> · <a href="https://github.com/powaromkar691-del/civicease-public-service-portal">Source repository</a></p>
+<p align="center"><a href="https://github.com/powaromkar691-del/civicease-public-service-portal">Source repository</a> · <a href="https://app.netlify.com/projects/civicease-public-service-portal">Netlify project</a> · <strong>Deployment: awaiting first publish</strong></p>
+
+![CivicEase project cover](docs/assets/civicease-cover.svg)
 
 CivicEase explores a calmer, clearer way to access public services. The introduction is a full-screen, procedural WebGL halftone composition; the citizen workspace carries the same restrained visual language into sign-in, service discovery and application tracking.
 
@@ -23,15 +25,17 @@ CivicEase explores a calmer, clearer way to access public services. The introduc
 | Styling | Custom CSS design system |
 | Icons | Lucide React |
 | Node server | Express 4 static production server |
-| Hosting target | Netlify |
+| Hosting configuration | Netlify (dist) |
 
 ## Run locally
+
 ```bash
 npm install
 npm run dev
 ```
 
-Build and serve the production output through Express:
+Production build and Express preview:
+
 ```bash
 npm run build
 npm start
@@ -39,7 +43,17 @@ npm start
 
 Vite runs the development experience. Express serves `dist/` on port `4173` (or the `PORT` environment variable). Netlify is configured to build with `npm run build` and publish `dist`.
 
+## Quality checks
+
+GitHub Actions runs dependency installation, TypeScript checking and the production build for pushes to `main` and pull requests.
+
+```bash
+npm run check
+npm run build
+```
+
 ## Architecture
+
 ```mermaid
 flowchart LR
   Citizen[Citizen browser] --> UI[React + TypeScript UI]
@@ -123,25 +137,31 @@ stateDiagram-v2
 ```
 
 ## Project structure
+
 ```text
 src/                 React application and styles
 server/              Express static production server
 index.html           Vite entry document
 vite.config.ts       Vite configuration
-netlify.toml         Netlify build and SPA routing
-docs/                Architecture notes and source diagrams
+netlify.toml         Netlify build, headers and SPA routing
+docs/                Architecture notes, diagrams and project visual
+.github/workflows/   CI quality checks
 ```
 
 ## Demo boundaries
+
 This release is a **frontend-only prototype**. Sign-in is simulated, sample references are illustrative, and grievance additions exist only in browser memory. Documents, payments, notifications and department workflows are not connected to production systems. Do not enter real personal information.
 
 A production release would require authenticated identity, role-based access, a secure API, persistent database, document storage, audit trails, payment gateway integration, departmental workflow adapters, privacy controls and operational monitoring.
 
-## Deployment
-A Netlify project has been created, but the first deploy has **not** been published. The site URL above is reserved by Netlify and will become live after the deploy command is run. Netlify project: [civicease-public-service-portal](https://app.netlify.com/projects/civicease-public-service-portal).
+## Deployment status
+
+The Netlify project has been created, but the account currently reports no published deploys. The project is not yet connected to this GitHub repository for automatic deploys. The intended URL is `https://civicease-public-service-portal.netlify.app`; it should not be treated as live until Netlify reports a successful production deploy.
 
 ## License
+
 MIT — see [LICENSE](LICENSE).
 
 ## Maintainer
+
 Omkar Powar · [GitHub](https://github.com/powaromkar691-del)
