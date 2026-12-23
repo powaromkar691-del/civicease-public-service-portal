@@ -1,7 +1,7 @@
 # CivicEase — Public Service Portal
 
 <p align="center"><strong>A considered, citizen-first interface for everyday public services.</strong></p>
-<p align="center"><a href="https://civicease-portal.netlify.app"><strong>Live experience ↗</strong></a> · <a href="https://github.com/powaromkar691-del/civicease-public-service-portal">Source repository</a></p>
+<p align="center"><a href="https://civicease-public-service-portal.netlify.app"><strong>Netlify site URL ↗ (first publish pending)</strong></a> · <a href="https://github.com/powaromkar691-del/civicease-public-service-portal">Source repository</a></p>
 
 CivicEase explores a calmer, clearer way to access public services. The introduction is a full-screen, procedural WebGL halftone composition; the citizen workspace carries the same restrained visual language into sign-in, service discovery and application tracking.
 
@@ -23,7 +23,7 @@ CivicEase explores a calmer, clearer way to access public services. The introduc
 | Styling | Custom CSS design system |
 | Icons | Lucide React |
 | Node server | Express 4 static production server |
-| Hosting | Netlify |
+| Hosting target | Netlify |
 
 ## Run locally
 ```bash
@@ -37,10 +37,9 @@ npm run build
 npm start
 ```
 
-Vite runs the development experience. Express serves `dist/` on port `4173` (or the `PORT` environment variable). Netlify builds with `npm run build` and publishes `dist`.
+Vite runs the development experience. Express serves `dist/` on port `4173` (or the `PORT` environment variable). Netlify is configured to build with `npm run build` and publish `dist`.
 
 ## Architecture
-
 ```mermaid
 flowchart LR
   Citizen[Citizen browser] --> UI[React + TypeScript UI]
@@ -137,6 +136,9 @@ docs/                Architecture notes and source diagrams
 This release is a **frontend-only prototype**. Sign-in is simulated, sample references are illustrative, and grievance additions exist only in browser memory. Documents, payments, notifications and department workflows are not connected to production systems. Do not enter real personal information.
 
 A production release would require authenticated identity, role-based access, a secure API, persistent database, document storage, audit trails, payment gateway integration, departmental workflow adapters, privacy controls and operational monitoring.
+
+## Deployment
+A Netlify project has been created, but the first deploy has **not** been published. The site URL above is reserved by Netlify and will become live after the deploy command is run. Netlify project: [civicease-public-service-portal](https://app.netlify.com/projects/civicease-public-service-portal).
 
 ## License
 MIT — see [LICENSE](LICENSE).
