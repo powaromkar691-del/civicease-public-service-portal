@@ -50,6 +50,7 @@
     <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></symbol>
     <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
     <symbol id="i-file-check" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6m-12 5 2 2 4-4"/></symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3s-6 6.2-6 11a6 6 0 0 0 12 0c0-4.8-6-11-6-11Z"/><path d="M9 15a3 3 0 0 0 3 3"/></symbol>
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.6 1.4c-.9 1.2-2.2 1.4-2.2 3m0 3h.01"/></symbol>
   </svg>
 
@@ -183,7 +184,7 @@
 
       <section class="view" id="view-services">
         <div class="page-top"><div><span class="eyebrow">Service directory</span><h1>Find the service you need.</h1><p>Explore common public services, review what you need and take the next step.</p></div><span class="date-pill"><svg class="icon icon-sm"><use href="#i-grid"/></svg> 40+ service pathways</span></div>
-        <div class="panel" style="margin-bottom:16px"><div class="panel-head"><div><h3>Explore the directory</h3><p>Search by service, department or category</p></div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><label class="search-field" style="flex:1"><svg class="icon icon-sm"><use href="#i-search"/></svg><input id="serviceSearch" type="search" placeholder="Search certificates, bills, welfare..."></label><select id="serviceCategory" class="field" style="margin:0;min-width:170px"><option value="all">All categories</option><option value="Certificates">Certificates</option><option value="Property">Property & utilities</option><option value="Welfare">Education & welfare</option><option value="Transport">Transport</option><option value="Civic">Civic services</option></select></div></div>
+        <div class="panel" style="margin-bottom:16px"><div class="panel-head"><div><h3>Explore the directory</h3><p>Search by service, department or category</p></div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><label class="search-field" style="flex:1"><svg class="icon icon-sm"><use href="#i-search"/></svg><input id="serviceSearch" type="search" placeholder="Search certificates, bills, welfare..."></label><select id="serviceCategory" class="service-select" style="margin:0;min-width:170px"><option value="all">All categories</option><option value="Certificates">Certificates</option><option value="Property">Property & utilities</option><option value="Welfare">Education & welfare</option><option value="Transport">Transport</option><option value="Civic">Civic services</option></select></div></div>
         <div class="filter-row" id="serviceFilters"><button class="filter-chip active" data-filter="all">All services</button><button class="filter-chip" data-filter="Certificates">Certificates</button><button class="filter-chip" data-filter="Property">Property & utilities</button><button class="filter-chip" data-filter="Welfare">Welfare</button><button class="filter-chip" data-filter="Transport">Transport</button><button class="filter-chip" data-filter="Civic">Civic services</button></div>
         <div class="service-grid" id="serviceGrid"></div>
       </section>

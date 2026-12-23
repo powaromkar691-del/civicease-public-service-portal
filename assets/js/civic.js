@@ -237,7 +237,7 @@
     $("strong", row).textContent = subject;
     $(".activity-copy span", row).textContent = ref + " · " + ward + " · " + category;
     $("#grievanceList").prepend(row);
-    $("#grievanceCount").textContent = (2 + grievanceNumber - 30) + " open";
+    $("#grievanceCount").textContent = (2 + grievanceNumber - 29) + " open";
     event.target.reset();
     $("#grievanceFileName").textContent = "Add a photo or document";
     toast("Grievance " + ref + " created in this preview.", "i-check");

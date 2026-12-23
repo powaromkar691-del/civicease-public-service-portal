@@ -413,3 +413,5 @@ body[data-theme="dark"] .avatar-stack span{border-color:#0a211d;background:#1744
  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .reveal{opacity:1;transform:none}
 }
+.service-tile{cursor:pointer}
+.service-select{height:40px;padding:0 35px 0 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font-size:11px;outline:0;cursor:pointer}.service-select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(27,185,154,.11)}
