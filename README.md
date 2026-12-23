@@ -156,7 +156,8 @@ A production release would require authenticated identity, role-based access, a 
 
 ## Deployment status
 
-The Netlify project has been created, but the account currently reports no published deploys. The project is not yet connected to this GitHub repository for automatic deploys. The intended URL is `https://civicease-public-service-portal.netlify.app`; it should not be treated as live until Netlify reports a successful production deploy.
+- **Live static website:** [GitHub Pages](https://powaromkar691-del.github.io/civicease-public-service-portal/). The repository Pages workflow has published the current branch.
+- **Netlify:** project created at [Netlify project settings](https://app.netlify.com/projects/civicease-public-service-portal), but no Netlify production deploy has been published yet. The Netlify deployment tool currently requires the upload command to be run from a cloned source directory.
 
 ## License
 

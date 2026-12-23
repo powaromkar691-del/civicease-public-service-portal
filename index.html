@@ -1,1 +1,169 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#08090d"/><meta name="description" content="CivicEase — considered public services, made simpler."/><title>CivicEase — Public Service Portal</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="CivicEase — a calmer, clearer way to access public services.">
+<title>CivicEase — Public Service Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{font-family:"DM Sans",sans-serif;color:#e8eaf0;background:#08090d;font-synthesis:none;text-rendering:optimizeLegibility;--bg:#08090d;--panel:#101218;--panel2:#151820;--line:rgba(226,231,241,.11);--muted:#858d9b;--text:#e8eaf0;--silver:#dbe0eb;--soft:#a6afbd;--green:#b7c9bd}
+*{box-sizing:border-box}html,body,#app{margin:0;min-height:100%;width:100%}body{min-height:100vh;background:var(--bg)}button,input{font:inherit}button{cursor:pointer;color:inherit}
+.hidden{display:none!important}.screen{position:relative;min-height:100vh;overflow:hidden;background:#08090d;color:#e8eaf0}.shader{position:absolute;inset:0;width:100%;height:100%;z-index:0}.fallback{display:none;position:absolute;inset:0;background:radial-gradient(ellipse at 70% 35%,rgba(219,224,235,.08),transparent 35%),radial-gradient(ellipse at 20% 80%,rgba(219,224,235,.045),transparent 36%),#08090d}.shader[data-fallback="true"]{display:none}.shader[data-fallback="true"]+.fallback{display:block}
+.landing{height:100vh;min-height:520px;cursor:crosshair}.landing .landing-enter{position:absolute;inset:0;z-index:2;border:0;background:transparent;opacity:0}.landing:focus-within{outline:none}
+.auth-screen{display:grid;place-items:center;padding:32px 16px}.back{position:absolute;z-index:3;top:30px;left:5vw;border:0;background:transparent;color:#9da7b5;font-size:11px;letter-spacing:.08em}.back:hover{color:#fff}
+.auth-card{position:relative;z-index:2;width:min(440px,100%);padding:42px;background:rgba(14,16,22,.88);border:1px solid var(--line);backdrop-filter:blur(22px);box-shadow:0 25px 90px #0008}
+.brand{display:flex;align-items:center;gap:11px;font:800 11px Manrope,sans-serif;letter-spacing:.16em}.brand-mark{font:800 33px Manrope;color:#e0e5ee;letter-spacing:-.13em}.brand small{display:block;font:500 8px "DM Sans",sans-serif;letter-spacing:.19em;color:#9299a7;margin-top:4px}
+.kicker{font-size:9px;letter-spacing:.2em;font-weight:700;color:#a3adbc}.auth-card .brand{margin-bottom:48px}.auth-card h1{font:600 42px/1.12 Manrope,sans-serif;letter-spacing:-.06em;margin:14px 0}.auth-card h1 em{font-style:normal;color:#aeb9c9}.auth-card>p{font-size:12px;color:#9ca3b1;line-height:1.7;margin:0 0 27px}
+.field{display:block;margin:16px 0}.field span{display:block;color:#aeb5c1;font-size:10px;margin:0 0 8px}.field input{width:100%;background:#0b0d12;border:1px solid var(--line);padding:13px;color:#edf0f5;outline:none;border-radius:2px}.field input:focus{border-color:#8795a9;box-shadow:0 0 0 2px rgba(219,224,235,.07)}
+.row-between{display:flex;justify-content:space-between;align-items:center;color:#8c95a3;font-size:9px;margin:12px 0 17px}.row-between button{border:0;background:none;color:#c8d1df;font-size:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:2px;padding:13px 17px;font-size:11px;font-weight:700;transition:transform .2s,background .2s,border-color .2s}.btn:hover{transform:translateY(-2px)}.btn-light{background:#e0e5ed;color:#101218}.btn-light:hover{background:#fff}.btn-dark{background:#1c222c;border-color:var(--line);color:#e5eaf2}.btn-full{width:100%}
+.demo-note{padding:10px 12px;border:1px solid rgba(219,224,235,.13);background:rgba(219,224,235,.045);color:#aab3c1;font-size:9px;line-height:1.6;margin:12px 0 16px}.security{display:flex;align-items:center;gap:8px;color:#858e9c;font-size:9px;margin-top:22px}
+.dashboard{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:238px minmax(0,1fr);background:#090b10;color:var(--text)}
+.sidebar{border-right:1px solid var(--line);padding:27px 16px;display:flex;flex-direction:column;min-height:100vh;background:#0b0d12}
+.sidebar .brand{margin:0 0 50px 9px}.sidebar .brand-mark{font-size:28px}.side-label{margin:0 10px 14px;font-size:8px;letter-spacing:.2em;color:#737c8b}
+.side-link{display:flex;align-items:center;gap:12px;width:100%;padding:12px 11px;margin:2px 0;border:0;border-radius:3px;background:transparent;color:#9299a6;text-align:left;font-size:11px;transition:.2s}.side-link:hover{background:#151a22;color:#fff}.side-link.active{background:#202630;color:#f0f2f6}.side-count{margin-left:auto;font-size:8px;background:#323b48;padding:3px 6px;border-radius:2px}
+.side-bottom{margin-top:auto}.profile-mini{display:flex;align-items:center;gap:10px;padding:14px 8px 18px;border-bottom:1px solid var(--line);margin-bottom:14px}.avatar{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:#d9e0e9;color:#151a21;font-size:9px;font-weight:800;flex:none}.profile-mini strong{display:block;font-size:10px}.profile-mini small{display:block;color:#858d9b;font-size:8px;margin-top:3px}
+.dash-main{min-width:0}.dash-header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,54px)}.crumb{font-size:8px;letter-spacing:.16em;color:#9da5b2}.crumb span{padding:0 8px;color:#58606d}.header-actions{display:flex;align-items:center;gap:13px}.icon-btn{position:relative;padding:7px;background:transparent;border:0;color:#aeb7c4}.icon-btn:hover{color:#fff}.user-pill{display:flex;align-items:center;gap:9px;font-size:9px}.user-pill small{display:block;color:#8a929e;font-size:8px;margin-top:3px}.menu-btn{display:none;background:none;border:0;color:#dbe0eb}
+.dash-content{max-width:1350px;margin:auto;padding:40px clamp(17px,4vw,54px) 25px}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:25px}.welcome h1{font:600 clamp(25px,3vw,35px)/1.15 Manrope,sans-serif;letter-spacing:-.055em;margin:10px 0 6px}.welcome p{margin:0;color:#929aa7;font-size:10px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:13px}.metric,.panel{background:var(--panel);border:1px solid var(--line)}.metric{padding:17px}.metric-top{display:flex;justify-content:space-between;align-items:center;color:#a0a8b5;font-size:9px}.metric-icon{color:#c4ccd8}.metric-value{display:block;font:600 28px Manrope,sans-serif;letter-spacing:-.06em;margin:20px 0 12px}.metric-note{font-size:8px;color:#8d95a2}.columns{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-bottom:13px}.panel{padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.panel h2,.panel h3{font:600 15px Manrope,sans-serif;letter-spacing:-.03em;margin:7px 0 0}.subtle{border:0;background:transparent;color:#aeb8c7;font-size:9px}.application{display:flex;align-items:center;gap:11px;padding:14px 0;border-top:1px solid var(--line)}.file-icon{width:34px;height:34px;display:grid;place-items:center;background:#202630;color:#dbe0eb;flex:none}.application-info{flex:1;min-width:0}.application-info b{display:block;font-size:10px;font-weight:600}.application-info small{display:block;font-size:8px;color:#858d9b;margin-top:4px}.state{font-size:8px;padding:5px 8px;border:1px solid var(--line);white-space:nowrap;color:#d9cba7}.state.approved{color:#b9d0c0}
+.tracker-copy{font-size:9px;line-height:1.7;color:#8e96a3;margin:10px 0}.track-form{display:flex;margin:14px 0}.track-form input,.search input,.issue-input{flex:1;min-width:0;background:#0b0d12;border:1px solid var(--line);padding:11px;color:#e8eaf0;font-size:9px;outline:none}.track-form button{width:42px;border:0;background:#dbe0eb;color:#151820}.micro-status{font-size:7px;letter-spacing:.09em;color:#798392}.live-dot{display:inline-block;width:5px;height:5px;background:#b7c9bd;border-radius:50%;margin-right:7px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quick-link{display:flex;align-items:center;gap:10px;padding:13px 11px;background:#151a22;border:1px solid var(--line);color:#e5eaf2;text-align:left;font-size:9px}.quick-link span{color:#c4cedb;display:grid}.quick-link b{font-weight:500;flex:1}.quick-link:hover{border-color:rgba(219,224,235,.32);background:#1c222c}
+.search{display:flex;align-items:center;gap:10px;background:#0b0d12;padding-left:11px;color:#8c96a4;border:1px solid var(--line);margin:17px 0}.search input{border:0}.service-row{display:flex;align-items:center;gap:13px;padding:15px 0;border-top:1px solid var(--line);font-size:9px}.service-no{color:#7d8795;font-size:8px}.service-row b{flex:1;font-weight:500}.available{font-size:7px;letter-spacing:.1em;color:#b9cbbb}.service-row button{background:none;border:0;color:#d5dce6;font-size:8px}
+.issue-form{display:flex;gap:8px;margin:17px 0}.issue-form input{flex:1}.empty-panel{text-align:center;padding:65px 22px}.empty-symbol{width:52px;height:52px;margin:0 auto 18px;display:grid;place-items:center;border:1px solid var(--line);color:#c6cfdd}.empty-panel p{max-width:410px;margin:13px auto 19px;color:#929aa7;font-size:10px;line-height:1.8}.dash-footer{display:flex;justify-content:space-between;padding:19px 0;color:#737c89;font-size:7px;letter-spacing:.14em}
+.toast{position:fixed;right:20px;bottom:20px;z-index:20;display:flex;align-items:center;gap:10px;max-width:min(400px,calc(100vw - 30px));padding:12px 15px;background:#e1e6ee;color:#171b22;box-shadow:0 10px 40px #0008;font-size:10px;animation:rise .2s ease}.toast button{border:0;background:none;color:#171b22;margin-left:5px}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1000px){.dashboard{grid-template-columns:205px minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}
+@media(max-width:680px){.dashboard{display:block}.sidebar{position:fixed;z-index:10;left:-260px;top:0;width:240px;transition:left .22s;box-shadow:20px 0 50px #0008}.sidebar.open{left:0}.menu-btn{display:block}.dash-header{height:64px;padding:0 15px}.header-actions{gap:6px}.user-pill>span:not(.avatar){display:none}.dash-content{padding:28px 14px}.welcome{align-items:flex-start}.welcome h1{font-size:24px}.welcome>.btn{padding:10px;font-size:9px}.metrics{gap:8px}.metric{padding:13px}.metric-value{font-size:24px;margin:15px 0 9px}.panel{padding:15px}.quick-grid{grid-template-columns:1fr 1fr}.quick-link{padding:11px 8px;font-size:8px}.application{gap:7px}.application b{font-size:9px}.application small{font-size:7px}.state{font-size:7px;padding:4px 6px}.dash-footer span:last-child{display:none}.service-row{gap:8px;flex-wrap:wrap}.service-row b{min-width:55%}.auth-card{padding:28px}.auth-card h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<section id="landing" class="screen landing" aria-label="CivicEase animated introduction">
+<canvas class="shader" id="heroShader" aria-hidden="true"></canvas><div class="fallback"></div>
+<button class="landing-enter" id="enterPortal" aria-label="Enter the CivicEase portal"></button>
+</section>
+
+<section id="loginScreen" class="screen auth-screen hidden">
+<canvas class="shader" id="loginShader" aria-hidden="true"></canvas><div class="fallback"></div>
+<button class="back" id="backHome">← BACK TO CIVICEASE</button>
+<div class="auth-card">
+<div class="brand"><span class="brand-mark">C.</span><span>CIVICEASE<small>PUBLIC SERVICE PORTAL</small></span></div>
+<div class="kicker">YOUR CIVIC WORKSPACE</div>
+<h1>Good to have<br><em>you back.</em></h1>
+<p>Sign in to continue to your applications and public services.</p>
+<div class="demo-note"><strong>Frontend preview:</strong> sign-in is simulated. Use any valid email and password; no credentials are sent or stored.</div>
+<form id="loginForm">
+<label class="field"><span>Email address</span><input id="email" type="email" autocomplete="username" placeholder="you@example.com" required></label>
+<label class="field"><span>Password</span><input id="password" type="password" autocomplete="current-password" placeholder="Enter any password" required></label>
+<div class="row-between"><label><input id="keep" type="checkbox" checked> Keep me signed in</label><button type="button" id="forgot">Forgot password?</button></div>
+<button class="btn btn-light btn-full" type="submit">Sign in securely <span aria-hidden="true">↗</span></button>
+</form>
+<div class="security"><span>◇</span> Protected interface · Frontend demonstration only</div>
+</div>
+</section>
+
+<section id="dashboardScreen" class="dashboard hidden">
+<aside id="sidebar" class="sidebar">
+<div class="brand"><span class="brand-mark">C.</span><span>CIVICEASE<small>PUBLIC SERVICE PORTAL</small></span></div>
+<div class="profile-mini"><span class="avatar" id="avatar">AK</span><span><strong id="profileName">Aarav Kulkarni</strong><small>Citizen account · Preview</small></span></div>
+<div class="side-label">WORKSPACE</div>
+<button class="side-link active" data-tab="Overview">▦ <span>Overview</span></button>
+<button class="side-link" data-tab="Applications">▤ <span>Applications</span><span class="side-count">2</span></button>
+<button class="side-link" data-tab="Services">⌕ <span>Services</span></button>
+<button class="side-link" data-tab="Grievances">✳ <span>Grievances</span><span class="side-count">1</span></button>
+<button class="side-link" data-tab="Documents">▧ <span>Documents</span></button>
+<button class="side-link" data-tab="Payments">◈ <span>Payments</span></button>
+<div class="side-bottom"><button class="side-link" id="signOut">↪ <span>Sign out</span></button></div>
+</aside>
+<div class="dash-main">
+<header class="dash-header">
+<div style="display:flex;align-items:center;gap:12px"><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button><div class="crumb">CITIZEN PORTAL <span>/</span> <b id="crumb">OVERVIEW</b></div></div>
+<div class="header-actions"><button class="icon-btn" id="themeBtn" aria-label="Toggle colour theme">◐</button><button class="icon-btn" id="notifyBtn" aria-label="Notifications">♧</button><div class="user-pill"><span class="avatar" id="headerAvatar">AK</span><span id="headerName">Aarav Kulkarni<small>Citizen account</small></span></div></div>
+</header>
+<main class="dash-content">
+<section id="view-Overview" class="view">
+<div class="welcome"><div><div class="kicker">TUESDAY, 23 DECEMBER 2026 · CITIZEN ACCOUNT</div><h1>A clearer view of your civic life.</h1><p>Good morning, <span id="welcomeName">Aarav</span>. Here's where things stand today.</p></div><button class="btn btn-light" data-go="Services">＋ New request</button></div>
+<div class="metrics">
+<article class="metric"><div class="metric-top">Active applications <span class="metric-icon">▤</span></div><strong class="metric-value">02</strong><div class="metric-note">1 awaiting review</div></article>
+<article class="metric"><div class="metric-top">Open grievances <span class="metric-icon">✳</span></div><strong class="metric-value">01</strong><div class="metric-note">Ward 04 · Civic works</div></article>
+<article class="metric"><div class="metric-top">Documents ready <span class="metric-icon">▧</span></div><strong class="metric-value">05</strong><div class="metric-note">Available in your vault</div></article>
+<article class="metric"><div class="metric-top">Payments this year <span class="metric-icon">◈</span></div><strong class="metric-value">₹2,350</strong><div class="metric-note">Across 3 transactions</div></article>
+</div>
+<div class="columns">
+<div class="panel"><div class="panel-head"><div><div class="kicker">KEEP THINGS MOVING</div><h2>Recent applications</h2></div><button class="subtle" data-go="Applications">View all ↗</button></div>
+<div class="application"><span class="file-icon">▤</span><div class="application-info"><b>Residence certificate</b><small>CE-2026-0182 · Submitted 20 Dec 2026</small></div><span class="state">In review</span></div>
+<div class="application"><span class="file-icon">▤</span><div class="application-info"><b>Income certificate</b><small>CE-2026-0148 · Submitted 18 Dec 2026</small></div><span class="state approved">Approved</span></div>
+</div>
+<div class="panel"><div class="kicker">APPLICATION TRACKER</div><h2>Follow a request</h2><p class="tracker-copy">Enter your reference number to see the latest update.</p><form class="track-form" id="trackForm"><input id="trackRef" value="CE-2026-0182" aria-label="Application reference"><button aria-label="Track application">→</button></form><div id="trackResult" class="micro-status"><span class="live-dot"></span>SAMPLE DATA · NOT CONNECTED TO A DEPARTMENT</div></div>
+</div>
+<div class="panel"><div class="panel-head"><div><div class="kicker">COMMONLY USED</div><h2>Quick access</h2></div></div><div class="quick-grid">
+<button class="quick-link" data-go="Services"><span>▤</span><b>Apply for a certificate</b>↗</button>
+<button class="quick-link" data-go="Grievances"><span>✳</span><b>Raise a grievance</b>↗</button>
+<button class="quick-link" data-go="Payments"><span>◈</span><b>Pay a utility bill</b>↗</button>
+<button class="quick-link" data-go="Documents"><span>⌕</span><b>Find a document</b>↗</button>
+</div></div>
+</section>
+
+<section id="view-Applications" class="view hidden"><div class="welcome"><div><div class="kicker">YOUR REQUEST HISTORY</div><h1>Applications</h1><p>Follow the latest status of your requests.</p></div><button class="btn btn-light" data-go="Services">＋ New application</button></div><div class="panel"><div class="application"><span class="file-icon">▤</span><div class="application-info"><b>Residence certificate</b><small>CE-2026-0182 · Revenue Department · 20 Dec 2026</small></div><span class="state">In review</span></div><div class="application"><span class="file-icon">▤</span><div class="application-info"><b>Income certificate</b><small>CE-2026-0148 · Revenue Department · 18 Dec 2026</small></div><span class="state approved">Approved</span></div></div></section>
+
+<section id="view-Services" class="view hidden"><div class="welcome"><div><div class="kicker">SERVICE DIRECTORY</div><h1>Find what you need.</h1><p>Browse common public services and explore the next step.</p></div></div><div class="panel"><div class="panel-head"><div><div class="kicker">EXPLORE SERVICES</div><h2>Available service pathways</h2></div><span class="micro-status">SAMPLE CATALOGUE</span></div><label class="search"><span>⌕</span><input id="serviceSearch" placeholder="Search certificates, payments, civic services…"></label><div id="serviceList"></div></div></section>
+
+<section id="view-Grievances" class="view hidden"><div class="welcome"><div><div class="kicker">CITIZEN FEEDBACK</div><h1>Grievances & requests</h1><p>Share a local issue and keep a note of your request.</p></div></div><div class="panel"><div class="panel-head"><div><div class="kicker">CIVIC VOICE</div><h2>Your concerns</h2></div><button class="btn btn-light" id="showIssue">＋ Raise issue</button></div><form id="issueForm" class="issue-form hidden"><input class="issue-input" id="issueText" placeholder="Describe a civic issue…" required><button class="btn btn-light">Add preview</button></form><div id="issueList"></div></div></section>
+
+<section id="view-Documents" class="view hidden"><div class="welcome"><div><div class="kicker">PERSONAL DOCUMENT SPACE</div><h1>Your documents, organised.</h1><p>Keep commonly used documents together for a smoother application journey.</p></div><button class="btn btn-light" id="addDoc">＋ Add document</button></div><div class="demo-note">Local preview only. Files selected here are not uploaded or stored by a server.</div><div class="panel" id="docList"><div class="application"><span class="file-icon">▤</span><div class="application-info"><b>Aadhaar card</b><small>Identity · Sample document</small></div><span class="state approved">Added</span></div><div class="application"><span class="file-icon">▤</span><div class="application-info"><b>PAN card</b><small>Identity · Sample document</small></div><span class="state approved">Added</span></div></div><input type="file" id="docFile" hidden accept=".pdf,image/*"></section>
+
+<section id="view-Payments" class="view hidden"><div class="welcome"><div><div class="kicker">PAYMENTS & RECEIPTS</div><h1>Payments, clearly accounted for.</h1><p>Review sample service fees and transaction history.</p></div></div><div class="metrics"><article class="metric"><div class="metric-top">Paid this year</div><strong class="metric-value">₹1,240</strong><div class="metric-note">Across 6 transactions</div></article><article class="metric"><div class="metric-top">Pending payments</div><strong class="metric-value">₹150</strong><div class="metric-note">One sample bill</div></article><article class="metric"><div class="metric-top">Receipts available</div><strong class="metric-value">06</strong><div class="metric-note">Ready for records</div></article><article class="metric"><div class="metric-top">Payment method</div><strong class="metric-value">UPI</strong><div class="metric-note">Preview only</div></article></div><div class="panel"><div class="kicker">RECENT TRANSACTIONS</div><h2>Payment history</h2><div class="application"><span class="file-icon">◈</span><div class="application-info"><b>Income certificate fee</b><small>18 Dec 2026 · UPI</small></div><span class="state approved">₹50 · Paid</span></div><div class="application"><span class="file-icon">◈</span><div class="application-info"><b>Property tax · Q3</b><small>11 Nov 2026 · Net banking</small></div><span class="state approved">₹790 · Paid</span></div></div></section>
+<footer class="dash-footer"><span>© 2026 CIVICEASE / PUBLIC SERVICE PORTAL</span><span>BUILT AROUND PEOPLE, NOT PAPERWORK.</span></footer>
+</main></div>
+</section>
+</div>
+<div id="toastRoot" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+function toast(message){const root=$("#toastRoot"),node=document.createElement("div");node.className="toast";node.innerHTML="<span>✓</span><span></span><button aria-label='Dismiss'>×</button>";node.children[1].textContent=message;node.querySelector("button").onclick=()=>node.remove();root.appendChild(node);setTimeout(()=>node.remove(),3500)}
+const screens={landing:$("#landing"),login:$("#loginScreen"),dashboard:$("#dashboardScreen")};
+function show(name){Object.keys(screens).forEach(k=>screens[k].classList.toggle("hidden",k!==name));window.scrollTo(0,0);if(name==="login")$("#email").focus();if(name==="dashboard"){$("#sidebar").classList.remove("open")}}
+$("#enterPortal").addEventListener("click",()=>show("login"));
+$("#landing").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")show("login")});
+$("#backHome").addEventListener("click",()=>show("landing"));
+$("#forgot").addEventListener("click",()=>toast("Password reset is not connected in this frontend preview."));
+$("#loginForm").addEventListener("submit",e=>{e.preventDefault();const email=$("#email").value.trim();if(!email||!$("#password").value)return;const name=email.split("@")[0].replace(/[._-]+/g," ").replace(/\\b\\w/g,x=>x.toUpperCase());const full=name.length>1?name:"Aarav Kulkarni";const initials=full.split(/\\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();$("#profileName").textContent=full;$("#headerName").innerHTML="";const span=document.createElement("span");span.textContent=full;const small=document.createElement("small");small.textContent="Citizen account";span.appendChild(small);$("#headerName").appendChild(span);$("#avatar").textContent=initials;$("#headerAvatar").textContent=initials;$("#welcomeName").textContent=full.split(" ")[0];show("dashboard");toast("Demo sign-in complete. No account was authenticated.")});
+$("#signOut").addEventListener("click",()=>show("landing"));
+$("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+function setTab(tab){$$(".view").forEach(v=>v.classList.toggle("hidden",v.id!=="view-"+tab));$$(".side-link[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));$("#crumb").textContent=tab.toUpperCase();$("#sidebar").classList.remove("open")}
+$$("[data-tab]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+$$("[data-go]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.go)));
+$("#themeBtn").addEventListener("click",()=>{const d=document.body.dataset.theme!=="light";document.body.dataset.theme=d?"light":"dark";document.documentElement.style.setProperty("--panel",d?"#f8f9fb":"#101218");document.documentElement.style.setProperty("--line",d?"rgba(20,28,40,.13)":"rgba(226,231,241,.11)");document.documentElement.style.setProperty("--text",d?"#1a2029":"#e8eaf0");document.documentElement.style.setProperty("--muted",d?"#697382":"#858d9b");document.documentElement.style.setProperty("color-scheme",d?"light":"dark");$$(".dashboard").forEach(el=>{el.style.background=d?"#edf0f4":"#090b10";el.style.color=d?"#1a2029":"#e8eaf0"});$$(".panel,.metric").forEach(el=>el.style.background=d?"#f8f9fb":"#101218");$$(".sidebar").forEach(el=>el.style.background=d?"#edf0f4":"#0b0d12");toast("Workspace theme updated.")});
+$("#notifyBtn").addEventListener("click",()=>toast("You are all caught up."));
+const services=["Birth certificate","Income certificate","Residence certificate","Caste certificate","Property tax payment","Water bill payment","Land record extract","Scholarship application","Driving licence renewal","Road and streetlight concern","Waste collection request"];
+function renderServices(){const q=$("#serviceSearch").value.toLowerCase();const list=services.filter(s=>s.toLowerCase().includes(q));$("#serviceList").innerHTML=list.map((s,i)=>'<div class="service-row"><span class="service-no">'+String(i+1).padStart(2,"0")+'</span><b>'+s+'</b><span class="available">AVAILABLE</span><button type="button" data-service="'+s.replace(/"/g,"&quot;")+'">View details ↗</button></div>').join("")||'<p class="tracker-copy">No matching service. Try another search.</p>'}
+$("#serviceSearch").addEventListener("input",renderServices);renderServices();
+$("#serviceList").addEventListener("click",e=>{const btn=e.target.closest("[data-service]");if(btn)toast(btn.dataset.service+" opened. Application submission is a preview only.")});
+$("#trackForm").addEventListener("submit",e=>{e.preventDefault();const ref=$("#trackRef").value.trim().toUpperCase();const msg=ref==="CE-2026-0182"?"Residence certificate is currently in department review.":ref==="CE-2026-0148"?"Income certificate has been approved.":"No sample application found for that reference.";$("#trackResult").textContent=msg;toast(msg)});
+$("#showIssue").addEventListener("click",()=>{$("#issueForm").classList.toggle("hidden");$("#issueText").focus()});
+$("#issueForm").addEventListener("submit",e=>{e.preventDefault();const text=$("#issueText").value.trim();if(!text)return;const row=document.createElement("div");row.className="application";const file=document.createElement("span");file.className="file-icon";file.textContent="✳";const info=document.createElement("div");info.className="application-info";const title=document.createElement("b");title.textContent=text;const sub=document.createElement("small");sub.textContent="CE-GR-"+String(Date.now()).slice(-4)+" · Local preview only";info.append(title,sub);const status=document.createElement("span");status.className="state";status.textContent="Received · demo";row.append(file,info,status);$("#issueList").prepend(row);$("#issueText").value="";$("#issueForm").classList.add("hidden");toast("Issue added to this local preview.")});
+$("#addDoc").addEventListener("click",()=>$("#docFile").click());
+$("#docFile").addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const row=document.createElement("div");row.className="application";const icon=document.createElement("span");icon.className="file-icon";icon.textContent="▤";const info=document.createElement("div");info.className="application-info";const title=document.createElement("b");title.textContent=file.name;const note=document.createElement("small");note.textContent="Selected for this session · Not uploaded";info.append(title,note);const state=document.createElement("span");state.className="state";state.textContent="Local preview";row.append(icon,info,state);$("#docList").prepend(row);e.target.value="";toast("File selected for this session only.")});
+function initShader(canvas){const gl=canvas&&canvas.getContext("webgl",{alpha:false,antialias:false,powerPreference:"high-performance"});if(!gl){if(canvas)canvas.dataset.fallback="true";return()=>{}}
+const vertex="attribute vec2 position;void main(){gl_Position=vec4(position,0.0,1.0);}";
+const fragment="precision highp float;uniform vec2 u_resolution;uniform float u_time;uniform vec2 u_pointer;uniform float u_intensity;uniform float u_motion;float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<6;i++){v+=a*noise(p);p=p*2.03+17.1;a*=.5;}return v;}void main(){vec2 uv=gl_FragCoord.xy/u_resolution;float aspect=u_resolution.x/u_resolution.y;vec2 p=vec2(uv.x*aspect,uv.y);float t=u_time*u_motion;vec2 warp=vec2(fbm(p*1.8+vec2(t*.07,0.)),fbm(p*1.8+vec2(2.4,-t*.06)));vec2 field=p+.16*(warp-.5);vec2 cell=floor(field*34.);vec2 centre=(cell+.5)/34.;float f=fbm(centre*3.+vec2(t*.035,-t*.025));float radius=mix(.09,.47,f);vec2 local=fract(field*34.)-.5;float d=length(local);float pointer=1.-smoothstep(.02,.55,length((p-u_pointer)*vec2(1.,.85)));radius+=pointer*u_intensity*.20;float dots=1.-smoothstep(radius-.018,radius+.018,d);float glow=smoothstep(.15,.95,fbm(p*2.+warp*1.2+t*.025));vec3 ground=vec3(.031,.035,.051);vec3 silver=vec3(.86,.88,.92);vec3 colour=mix(ground,silver,dots*(.78+glow*.22));float vignette=1.-smoothstep(.12,1.25,length((uv-.5)*vec2(.9,1.)));gl_FragColor=vec4(mix(ground,colour,vignette),1.0);}";
+const compile=(type,source)=>{const s=gl.createShader(type);if(!s)throw new Error("shader unavailable");gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||"shader compile failed");return s};
+let program,buffer;try{program=gl.createProgram();if(!program)throw new Error("program unavailable");gl.attachShader(program,compile(gl.VERTEX_SHADER,vertex));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||"shader link failed");gl.useProgram(program);buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);const position=gl.getAttribLocation(program,"position");gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0)}catch(err){canvas.dataset.fallback="true";return()=>{}}
+const resolution=gl.getUniformLocation(program,"u_resolution"),time=gl.getUniformLocation(program,"u_time"),pointer=gl.getUniformLocation(program,"u_pointer"),intensity=gl.getUniformLocation(program,"u_intensity"),motion=gl.getUniformLocation(program,"u_motion");const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;let x=.5,y=.5,target=0,current=0,frame=0,start=performance.now();
+const resize=()=>{const d=Math.min(devicePixelRatio||1,1.6);canvas.width=Math.max(1,Math.floor(innerWidth*d));canvas.height=Math.max(1,Math.floor(innerHeight*d));gl.viewport(0,0,canvas.width,canvas.height)};
+const move=e=>{x=e.clientX/innerWidth*(canvas.width/canvas.height);y=1-e.clientY/innerHeight;target=1};const leave=()=>target=0;
+const draw=now=>{current+=(target-current)*.055;gl.uniform2f(resolution,canvas.width,canvas.height);gl.uniform1f(time,(now-start)/1000);gl.uniform2f(pointer,x,y);gl.uniform1f(intensity,current);gl.uniform1f(motion,reduced?0:1);gl.drawArrays(gl.TRIANGLES,0,6);if(!reduced)frame=requestAnimationFrame(draw)};
+resize();window.addEventListener("resize",resize);window.addEventListener("pointermove",move);window.addEventListener("pointerleave",leave);if(reduced)draw(start);else frame=requestAnimationFrame(draw);
+return()=>{cancelAnimationFrame(frame);window.removeEventListener("resize",resize);window.removeEventListener("pointermove",move);window.removeEventListener("pointerleave",leave);if(program)gl.deleteProgram(program);if(buffer)gl.deleteBuffer(buffer)};
+}
+const dispose=[initShader($("#heroShader")),initShader($("#loginShader"))];window.addEventListener("beforeunload",()=>dispose.forEach(fn=>fn()));
+})();
+</script>
+</body>
+</html>
