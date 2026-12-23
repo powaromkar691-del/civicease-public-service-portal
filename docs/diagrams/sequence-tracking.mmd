@@ -1,0 +1,8 @@
+sequenceDiagram
+  actor Citizen
+  participant UI as React UI
+  participant State as Sample state
+  Citizen->>UI: Enter reference
+  UI->>State: Find local record
+  State-->>UI: Status result
+  UI-->>Citizen: Render status

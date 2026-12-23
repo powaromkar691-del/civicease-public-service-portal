@@ -1,0 +1,7 @@
+flowchart TD
+  A([Start]) --> B[Enter issue]
+  B --> C{Valid?}
+  C -- No --> B
+  C -- Yes --> D[Add to browser state]
+  D --> E[Confirmation]
+  E --> F([End])

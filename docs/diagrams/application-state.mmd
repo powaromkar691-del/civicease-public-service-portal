@@ -1,0 +1,7 @@
+stateDiagram-v2
+  [*] --> Submitted
+  Submitted --> UnderReview
+  UnderReview --> Approved
+  UnderReview --> NeedsInformation
+  NeedsInformation --> UnderReview
+  Approved --> [*]
